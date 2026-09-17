@@ -1,5 +1,5 @@
 ---
-title: Property
+Property
 ---
 
 Look up one chemical, or a mixture, at a temperature and pressure you choose.
