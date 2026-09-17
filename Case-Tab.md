@@ -1,6 +1,4 @@
----
-title: Case
----
+# Case
 
 Real-world scenarios, each with its own inputs and its own answer, instead of one general form.
 
