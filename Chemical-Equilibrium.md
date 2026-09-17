@@ -1,10 +1,6 @@
----
-title: Chemical Equilibrium
-summary: >
-  Enter any set of components and amounts; finds which compounds are most
-  stable at a chosen temperature and pressure, with the composition, phases
-  and heat duty.
----
+# Chemical Equilibrium
+
+Enter any set of components and amounts; finds which compounds are most stable at a chosen temperature and pressure, with the composition, phases and heat duty.
 
 ## What This Models
 
