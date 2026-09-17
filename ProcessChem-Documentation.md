@@ -1,5 +1,5 @@
 ---
-ProcessChem Documentation
+Home
 ---
 
 ProcessChem is a chemical process engineering calculator. This wiki is the documentation behind every ⓘ icon in the app, published so it can be read, linked to, and searched outside it too.
