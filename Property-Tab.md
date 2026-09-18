@@ -3,6 +3,8 @@
 ## About
 Here you can look up properties of either a single or multicomponent mixture of chemicals at your desired temperature and pressure.
 
+The ![Open documentation icon](images/open-in-new.svg) icon beside the tab heading opens this page in your browser.
+
 Type a name or formula, set the pressure and temperature, and tap Calculate Properties. The result is a grid of property cards, a line of phase-change temperatures, and a button for safety and hazard data.
 
 ## Inputs

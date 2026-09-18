@@ -1,7 +1,9 @@
 # ProcessChem Documentation
 
 ## About
-ProcessChem is a chemical process engineering calculator. This wiki is the documentation behind every ⓘ icon in the app, published so it can be read, linked to, and searched outside it too.
+ProcessChem is a chemical process engineering calculator. This wiki is its documentation. The ![Open documentation icon](images/open-in-new.svg) icon beside each tab heading, and beside the Thermo mode and Case dropdowns, opens the matching page here in your browser; the ⓘ beside a value in the app opens a short note on where that value came from.
+
+Every page follows the same shape: **About** first, then the inputs, what comes back, and the physics behind it.
 
 ## Tabs
 

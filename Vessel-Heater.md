@@ -8,8 +8,34 @@ A sealed rigid vessel is heated or cooled. Finds the resulting pressure, phase a
 A rigid, sealed vessel whose contents are heated or cooled — fire exposure, solar gain, steam-out, loss of cooling, or an ambient swing. The vessel does not vent and does not change volume, so both the total volume and the mass inside are constant and the molar volume is fixed.
 
 ## Inputs
+The form is grouped Fluid, Vessel, Contents and Heating / cooling.
 
-Vessel volume, entered directly or as diameter + tangent-to-tangent length with a head type (2:1 elliptical, hemispherical or flat). Contents given either as a mass or as the initial pressure — if you give the pressure, the mass is back-calculated from the equation of state, and vice versa. Then the initial temperature, and finally the driver: either a heat duty added or removed, or the final temperature you want to reach.
+**Chemical name or formula** takes a substance or a mixture, built the same way as on the [Property](Property-Tab#mixtures) tab. It opens on Propane.
+
+**Vessel volume from** is Direct volume or Dimensions. Direct volume asks for one **Vessel volume**, 1000 L by default. Dimensions asks for:
+
+- **Inside diameter** (1 m) and **Length (tangent to tangent)** (2 m), the straight shell only, excluding the heads.
+- **Head type:** 2:1 elliptical, hemispherical or flat. Each head adds π·D³/24, π·D³/12 or nothing to the shell's π·D²·L/4.
+- **Orientation:** vertical or horizontal. It is recorded and does not change the volume or pressure here, but it sets how liquid level, wetted area and fill relate, which matters for relief and fire calculations.
+
+A flat-headed vessel needs a non-zero length, or its volume would be zero.
+
+**Contents given as** is Mass or Initial pressure. Give a **Mass in vessel** (100 kg) and the app solves the initial state from it, or give an **Initial pressure** (10 bar) and the mass is back-calculated from the equation of state. **Initial temperature** is 20 °C.
+
+**Specify** chooses the driver: **Final temperature** (80 °C), or **Heat added / removed**, where a positive value adds heat to the contents and a negative one removes it.
+
+Press **Calculate**. Editing any input, or changing a unit, clears the answer.
+
+## What comes back
+The results are grouped:
+
+- **Vessel:** the total volume, and for a vessel given by dimensions the shell and the two heads separately. Then the contents' mass and moles.
+- **Initial state** and **Final state**, each with Temperature, Pressure, Phase and Vapour fraction ("single phase" if there is only one), and the Liquid volume, Vapour volume and Liquid fill as a percentage of the vessel. Liquid fill turns amber at 99.5 % or more.
+- **Energy:** Heat added or Heat removed, and the Pressure rise between the two states.
+
+Amber warnings appear under the values. **LIQUID-FULL** fires when heating removes the vapour space that was there at the start; see [The Liquid-Full Warning](#the-liquid-full-warning). A final pressure above 1000 bara is flagged as far beyond ordinary equipment, with a reminder that the equation of state is being extrapolated. For a mixture, a warning says the liquid and vapour volume split uses bubble- and dew-point molar volumes that sit at different pressures (the temperature glide), so treat it as an approximation. An estimated or extrapolated density is called out too, because the mass in the vessel comes straight from it.
+
+The last line names the equation of state that produced the states.
 
 ## Method
 

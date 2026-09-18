@@ -21,8 +21,24 @@ The same Q both ways, by construction — no separate closure to check. Each Δh
 The two streams are assumed to flow in opposite directions through the unit, the usual arrangement and the more efficient one. That choice only matters for the feasibility check below — the energy balance itself is the same either way.
 
 ## Inputs
+The form is grouped Hot stream, Cold stream and Duty. Each stream asks for the same things the [Heater](Heater#inputs) case asks for a single stream, given twice:
 
-Each stream: a substance, a flow rate, an inlet temperature and a pressure — the same choices the Heater case offers for a single stream, given here twice. Then either a duty (both outlet temperatures are found), or one stream's own outlet temperature (the duty and the other stream's outlet are found from it).
+- **Substance**, a chemical or a mixture built the same way as on the [Property](Property-Tab#mixtures) tab. The defaults are hot carbon dioxide and cold nitrogen, echoing a calciner giving up heat. Air is a blend with no heat-capacity data of its own, so use nitrogen and oxygen instead.
+- **Flow given as**, one of Mass flow, Molar flow, Volumetric flow or Normal Volumetric Flow, then the value. Only rates are offered: a batch heat exchanger is not a standard concept. Each stream has its own basis. The default is 1000 kg/h.
+- **Inlet temperature**, 900 °C for the hot stream and 20 °C for the cold, and **Pressure**, 1.01325 bar, held constant through the exchanger on each side.
+
+**Specify** then chooses what you know:
+
+- **Duty — find both outlet temperatures.** Enter one **Duty**; it is always positive, since which stream is hot already says which way the heat goes.
+- **Hot stream's outlet temperature — find the duty and the cold outlet.** The outlet must be cooler than the hot inlet.
+- **Cold stream's outlet temperature — find the duty and the hot outlet.** The outlet must be warmer than the cold inlet.
+
+Press **Calculate**. Editing any input, or changing a unit, clears the answer.
+
+## What comes back
+A **Duty** line, then a group each for the **Hot stream** and the **Cold stream**: inlet and outlet temperature, initial and final phase, a Melting point or Boiling point line for each transition crossed, and when the phase changes the duty split into *of which sensible* and *of which latent*. Then the stream's mass flow, molar flow and volumetric flow at inlet conditions.
+
+Grey notes say that flow is assumed counter-current with no heat loss, so both sides carry the same duty, and that this is the energy balance only. If either stream changes phase, a note warns that the feasibility check below cannot see a pinch at the plateau. A failure inside one stream, such as a duty beyond what it can absorb, names the stream, so you are not left checking both.
 
 ## When It Refuses
 

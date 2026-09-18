@@ -8,10 +8,36 @@ Sizes a fluidized bed: the velocity at which it lifts, the velocity at which it 
 A gas passed upward through a bed of particles. Below a certain velocity the bed sits on the distributor and the gas merely percolates through it. At that velocity the drag on the particles equals their weight, the bed lifts, and it begins to behave like a liquid — this is the minimum fluidization velocity. Well above it, individual particles are carried out of the vessel altogether. Those two velocities bound every fluidized bed, and this case computes both and says where your gas rate falls.
 
 ## Inputs
+The form is grouped Solid, Gas, Vessel, Distributor and Freeboard, then the optional reaction. It opens on a bed that fluidizes: 200 µm calcite in a 1 m cylinder, fluidized by carbon dioxide, the recycled product gas of an electrified calciner.
 
-The solid — one species or several, each with its own particle size, sphericity, density and voidage, and its own share of the bed or its own feed rate. A blend of different particles genuinely segregates: each keeps its own fluidization velocity rather than sharing one, and the bed can be fluidized in one species while another still sits on the distributor. True density is looked up for each; the shape and porosity given turn that into the one the gas actually has to lift — a particle with 40 % internal porosity fluidizes as though it were 40 % lighter.
+**Solids fed as** is "A batch — a fixed amount charged into the bed" or "A continuous flow — a feed rate in and out". A batch is a fixed amount of solid sitting in the bed, converting over time. A flow is a continuous feed reacting against its own feed rate, and the residence time this implies shows up in the results rather than being entered. It also decides what each solid asks for below.
 
-The fluidizing gas at the bed's own temperature and pressure — one species or several, each fed its own flow on its own basis (volumetric, mass, molar or normal volumetric), the way a real feed is actually specified: so many Nm³/h of air, so many kg/h of steam, rather than a composition entered as percentages plus one shared total that could disagree with each other. Then the vessel cross-section, cylindrical or rectangular, the bed height, and either the bed voidage or the bulk density.
+**Solid** takes one species or several, up to 6, each on its own row with its own particle physics. A blend of different particles genuinely segregates: each keeps its own fluidization velocity rather than sharing one, and the bed can be fluidized in one species while another still sits on the distributor. True density is looked up for each; the shape and porosity given turn that into the one the gas actually has to lift — a particle with 40 % internal porosity fluidizes as though it were 40 % lighter. Each row has:
+
+- **Solid**, a chemical name or formula (calcium carbonate by default).
+- **Mean particle size**, 200 µm by default, with its own unit choice of µm, mm or cm.
+- **Sphericity**, 0.86 by default: 1 is a perfect sphere, sand is about 0.86. The terminal-velocity correlation is fitted between 0.5 and 1 and says so when read outside that.
+- **Particle void fraction**, 0 by default: porosity inside each particle, 0 for a solid grain.
+- **Voidage at minimum fluidization**, 0.48 by default, typically 0.4 to 0.5, and it must be above that species' own bed voidage, because a settled bed is denser than the same bed at the point of lifting.
+- **Mass fraction below 45 µm**, 0 by default. This is what separates a Geldart A powder from a B, since the fines let a bed expand smoothly before it bubbles. It also stands in for the fines size in that species' own elutriation estimate.
+- **Share of the bed, by mass** (batch), or **Feed rate** (flow, 500 kg/h by default). Enter each share; the last one is worked out so they always add to 100.
+
+**Fluidizing gas** takes one species or several, up to 6, each fed its own flow on its own basis, the way a real feed is actually specified: so many Nm³/h of nitrogen, so many kg/h of steam, rather than a composition entered as percentages plus one shared total that could disagree with each other. A single row is a pure gas. Each row has the gas name, **Fed as** (Volumetric flow at bed conditions, Mass flow, Molar flow or Normal Volumetric Flow) and the value. Only rates are offered, since a batch volume of gas has no superficial velocity. Air and the refrigerant blends cannot be a row, even alone, so enter nitrogen and oxygen separately.
+
+**Temperature** and **Pressure** (20 °C and 1.01325 bar) are the bed's own, and the gas properties are taken there; see the next section.
+
+**Cross-section** is Cylindrical, which asks for a **Bed diameter**, or Rectangular, which asks for a **Bed width** and **Bed length**. **Bed height** goes with the voidage or bulk density below, and together they give the solids inventory, which is what the pressure drop actually measures. **Bed density given as** is Bed voidage (0.45) or Bulk density (1450 kg/m³): two ways of saying one thing, each implying the other through the particle density, so it takes either and reports the other rather than letting them contradict.
+
+**Distributor** takes the plate you actually have:
+
+- **Distributor orifice diameter**, 2 mm by default, with its own unit choice of mm, µm or cm, and **Number of orifices**, 750 by default. These are what a driller specifies, not a target velocity. Together they set the plate's velocity and pressure drop, and through Darton's correlation the bubble size above it: coarser holes make bigger bubbles.
+- **Required distributor drop, as a fraction of the bed's**, 0.3 by default (0.1 for a deep bed). This is the design target, independent of the plate above. Too small a share and the plate does not distribute: the gas finds the easiest path through the bed and the rest sits idle.
+
+**Expanded cross-section at the top** is Off (the freeboard has the same cross-section as the bed) or On, which asks for a **Freeboard diameter** (or width and length) of 1.5 m by default. A freeboard wider than the bed drops the gas velocity so entrained particles disengage and fall back rather than leaving.
+
+**Reaction in the bed** is a checkbox and an edit button, described under [Reaction, The Freeboard And What Leaves](#reaction-the-freeboard-and-what-leaves). It opens ticked, on a calcination.
+
+Press **Calculate**. Editing any input, or changing a unit, clears the answer.
 
 ## The Gas State Is Where Beds Go Wrong
 
@@ -91,6 +117,8 @@ A₀ is the distributor area per orifice — a coarser plate makes bigger bubble
 
 ## Reaction, The Freeboard And What Leaves
 
+The reaction editor opens from the **Reaction in the bed** checkbox and its edit button. Its reactants are chosen from the solids and gases already fed above, and **+ Add row** adds products and inerts, each with a name, a phase (Solid, Liquid or Gas) and a role. A reactant no longer fed above takes an **Excess %** instead. **Which reactant's feed rate is known** picks the reference, and **Conversion (%)** sets how far it goes. **Use reaction** applies it, and **Cancel** leaves the previous one in force. An error, such as a row with no name or a conversion that is not a number, appears in the dialog.
+
 A calciner is the case this exists for, and it is the shipped default: CaCO₃ → CaO + CO₂ at 90 % conversion, fluidized by CO₂ itself rather than an inert diluent — the recycled product gas a real electrified calciner runs on. Turning the reaction on opens an editor where you name any number of reactant, product and inert species across any phase, seeded from every solid and gas row already entered. One reactant is picked as the reference; when the balanced equation is ambiguous, a split ratio resolves it, the same way the [Reaction](Reaction) mode does.
 
 Works in either mode, against a different anchor each way. A continuous flow reacts against its actual fed rate, and CaCO₃ → CaO + CO₂ puts a mole of gas into the freeboard for every mole converted, so the gas leaving is more than the gas that came in — a bed that fluidizes properly at the distributor can be entraining at the top. Each species' own card shows its u_mf and u_t recomputed on that outlet gas, flagged whenever the regime changes. A batch reacts against the solid amount currently charged into the bed, at the conversion given — its Reaction card reports totals (kg, not kg/h): the bed as charged, the bed after reaction (product formed plus whatever reactant did not convert), and the gas produced, assumed to have left via the fluidizing stream by the end of the batch. The fluidizing gas's own u_mf/u_t/elutriation figures stay at their pre-reaction values in batch mode, since there is no feed rate for the reaction's gas to blend into. In both modes, any fed species left out of the reaction's own rows — a carrier gas, an inert solid — passes straight through unreacted; a species that is both fed and one of the reaction's own rows (the default's own recycled CO₂, for instance) has its fed amount folded into the reaction's own balance rather than counted twice.
@@ -98,6 +126,25 @@ Works in either mode, against a different anchor each way. A continuous flow rea
 The freeboard's cross-section is the bed's own unless an expanded top is given, in which case the extra area drops the velocity so entrained solids can disengage and fall back rather than leaving. This module does not compute a specific transport disengaging height, since that is read off a chart rather than a closed form; every elutriation rate given is the floor of what leaves, and the true rate is higher below it.
 
 Bed height is entered directly in both modes. In flow mode, the residence time it implies shows up in the results rather than being entered. The Solids balance card shows the feed, the total solid leaving the bed (accounting for anything converted to gas), and gas lost to reaction. Estimated elutriation appears separately in the Result section, as guidance on how much of that total is likely carried out overhead versus drawn from the bottom — flagged if the estimate would exceed the total that actually leaves.
+
+## What comes back
+The answer is grouped, and a card in amber is one that will not do what you asked of it.
+
+**One group per solid species**, headed with its position, name and share of the bed. Each has its Regime, u_mf by both routes (Ergun and Wen & Yu), the Terminal velocity, the ratio u₀ / u_mf, the Geldart group, the Minimum bubbling velocity, and the u_mf, u_t and Regime recomputed on the outlet gas *after reaction*. Elutriation is given at the mean size and at the fines size, and turns amber if the fines figure is larger. Regime reads "Fixed bed — the gas is too slow to lift the solids", "Fluidized", or "Entrainment — the gas carries solids out of the bed", and is amber unless the bed is fluidized. Velocities are given in m/s.
+
+**Result:** the Superficial velocity, the Pressure drop and, in flow mode, an Estimated elutriation given as guidance only.
+
+**Bed:** the blended particle density, bulk density, bed voidage, solids inventory, cross-sectional area, the Archimedes number on the Sauter mean, and in flow mode the Implied solids residence time.
+
+**Operating window:** the gas rate that fluidizes every species and the rate at which one starts entraining, the turndown between them (amber below 1), and each rate as both a volumetric and a mass flow, alongside the gas you entered.
+
+**Bubbling:** the bubble diameter at the surface, the bubble rise velocity and fraction, the expanded height (amber if the bed slugs), the expansion ratio H / H_mf, and how much freeboard that expansion needs.
+
+**Distributor:** the required pressure drop and its share of the bed's, the actual drop (amber if it falls short), the orifice velocity, the orifice count and the pitch of a square array.
+
+**Freeboard** (when expanded): its cross-section and the velocity in it. **Reaction:** see below. **Solids balance** (flow mode): the solids fed, the total leaving the bed and the amount lost as gas.
+
+Amber warnings, named by species, say when a species will sit on the distributor, will be carried out, is only just fluidized (below 1.5 times its u_mf, where a working bed runs at 2 to 5), or has a voidage at minimum fluidization below the bed voidage, which cannot be. The bed segregating, the freeboard entraining what the bed holds, a distributor that will not distribute, an empty operating window, and an elutriation estimate above what actually leaves are all flagged. Grey notes explain why the pressure drop does or does not rise with gas rate, that velocities are superficial, and that the terminal velocity bounds when the bed is carried out and not when its dust is.
 
 ## Limits
 

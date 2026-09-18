@@ -9,6 +9,18 @@ The thermodynamics of an electrochemical cell: what voltage a reaction needs to 
 
 It works in both directions and tells them apart itself. A reaction with a positive Gibbs energy has to be driven — an electrolyser. One with a negative Gibbs energy drives — a battery or fuel cell. The equations are the same; only the wording changes.
 
+## Inputs
+The top of the form is the [Reaction](Reaction#inputs) form unchanged: reactants, products, inerts, the live balanced equation, the reference compound and its amount, conversion, and the temperature and pressure. Everything there behaves as described on that page. The defaults differ, opening on water electrolysis, 2H₂O → 2H₂ + O₂, with a reference amount of 1 on a molar-flow basis at 25 °C.
+
+A **Cell** section then sits above the Calculate button:
+
+- **Electrons** takes the electrons transferred, for the equation as balanced. Leave it blank to have them counted, as described below. If you fill it in, it must be a whole number greater than zero.
+- **Cells in the stack** is a whole number, at least 1. The default is 1.
+- **Wiring** is Monopolar (parallel) or Bipolar (series); see [Monopolar And Bipolar](#monopolar-and-bipolar).
+- **Current efficiency (%)** is the share of the charge doing the intended reaction, greater than 0 and at most 100. At 100 % every electron makes product. Below it, extra current is needed for the same output, so the current and the electrical power scale by 100 divided by the efficiency, while the reversible voltage does not change.
+
+An impossible entry, such as a fractional electron count, zero cells or an efficiency of 120 %, is refused with a message saying what is wrong.
+
 ## The Electrons Are Counted For You
 
 Leave the electrons field blank and they are worked out from the oxidation states of the balanced equation, then reported as a result. Water balances as 2H₂O → 2H₂ + O₂: four hydrogens go from +1 to 0, gaining one electron each, while two oxygens go from −2 to 0, losing two each — four gained, four lost, so four transferred.
@@ -18,6 +30,20 @@ This matters because the number belongs to the equation as balanced, not to the 
 Fill the field in only to override the count. It is then labelled as yours on the result, so a derived figure and an asserted one never look alike.
 
 It declines rather than guessing in two cases. A reaction that moves no electrons at all — calcination, say — has none to count. And where the rules contradict themselves, as in a peroxide, where hydrogen at +1 and oxygen at −2 leave a molecule that does not add up to zero, it says so instead of returning a confident wrong number.
+
+## What comes back
+The reaction's own result appears first, exactly as on the [Reaction](Reaction#what-comes-back) page. Under it a **Cell** card opens by saying which way the reaction goes: "This reaction has to be driven — it consumes electricity" for an electrolyser, or "This reaction runs on its own — the cell produces electricity" for a battery or fuel cell. Then:
+
+| Card | What it shows |
+| --- | --- |
+| Electrons transferred | The count, marked "(entered)" if you overrode it. |
+| Electron count | "Counted from the equation" or "Entered by you", so a derived figure and an asserted one never look alike. |
+| Volts per electron | The reversible voltage divided by the electrons. It is there as a check: entering a half-reaction's electrons where the balanced equation needs twice as many gives a number an engineer recognises as wrong, rather than one that is merely unfamiliar. |
+| Reversible voltage, Thermoneutral voltage | E_rev and E_tn from the relations below. |
+| Electrical energy (ΔG) | Energy per mole of reaction. |
+| Reversible heat (TΔS), Heat direction | The heat exchanged, and whether it is absorbed (an endothermic cell) or released. |
+
+Given a flow basis, four more cards follow: **Current**, **Stack voltage**, **Power** and **Wiring** (the cell count and whether it is series or parallel). A batch has no rate in it and so has no current, power or stack voltage.
 
 ## Method
 

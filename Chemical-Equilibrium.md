@@ -9,11 +9,29 @@ Chemical reaction equilibrium. You give a feed — any components, in mass or mo
 
 This is a different question from the other two Thermo modes. They hold the chemical identity fixed and move temperature, pressure and energy around. Here the species turn into one another and the answer is a composition.
 
-## How To Use It
+## Inputs
+**Number of components** is 1 to 8. Name each one in its own **Component** field (suggestions appear as you type) and give its amount. The default is 5 of calcium carbonate with 1 of nitrogen.
 
-Choose how many components you have, name each one and give its amount. Tick 'Specify total amount' if you would rather enter a composition than absolute quantities: with it ticked your amounts are treated as proportions and scaled to the total, so 1 and 3 against a total of 100 kg mean 25 kg and 75 kg.
+**Amounts given as** is Moles, Mass, Volume, Molar flow, Mass flow or Volumetric flow, in the unit chosen on the [Units](Units-Tab) tab. A rate makes every result a rate too, at the same time base as the feed: a feed in kg/h gives moles per hour, and the heat duty is reported as a power. The composition itself is unchanged by scaling every amount, so a flow only changes the labels.
 
-Then open 'Participating species'. The app lists every compound your feed's elements could form and which it has thermodynamic data for. Tick the ones you want to allow. Small molecules are shown first and selected by default, because those are the species that actually appear at equilibrium — a large hydrocarbon is never an equilibrium product of combustion. Use 'Show all' and the search box to reach anything else.
+Tick **Specify total** if you would rather enter a composition than absolute quantities: with it ticked your amounts are treated as proportions and scaled to the total, so 1 and 3 against a total of 100 kg mean 25 kg and 75 kg. The actual split is shown under the box.
+
+Then open **Participating species**. The app lists every compound your feed's elements could form and which it has thermodynamic data for. Tick the ones you want to allow. Small molecules (up to 6 atoms) are shown first and selected by default, because those are the species that actually appear at equilibrium: a large hydrocarbon is never an equilibrium product of combustion. Where the feed's elements form only a modest number of candidates (about 60 or fewer), the list is not cut by size at all and everything up to 20 atoms is selected by default, because a cut would remove real condensed phases such as magnetite. Species above 20 atoms are never selected by default, since a very large formula unit makes the solver fail to converge.
+
+The dialog has a **Search** box (it matches name, formula or CAS number), **Show all** to reach the larger species, and **Select all shown**, which acts only on what is currently listed so that a huge list is never ticked by accident. Up to 120 rows are shown at once, with a count of how many more your search would narrow to. Each species is labelled with its formula, name and phase: (g), (l) or (s).
+
+Some phases have two descriptions, such as the ideal FeO and the real non-stoichiometric wüstite. These are marked "one of these two only", and ticking one clears the other, because the solver would otherwise treat them as two coexisting substances. The summary under the button tells you how many species are allowed. Changing the feed's elements clears the selection, and the summary asks you to reopen the picker.
+
+**Specify initial state** is optional and off by default. With it off the feed is taken to be already at the final temperature, so the duty reported is the heat of reaction alone; with it on (initial temperature 25 °C, initial pressure 1.01325 bar) the duty includes the sensible heat of bringing the feed up.
+
+**Final T** and **Final P** are the conditions the equilibrium is solved at, 900 °C and 1.01325 bar by default. Press **Calculate**.
+
+## What comes back
+Under an "Equilibrium" heading the species that formed are listed in groups, **Gas**, **Solid** and **Liquid**, each with a subtotal. Every species shows its name, formula and phase, its amount and mass, its mole percent and mass percent of the whole, and for a gas its partial pressure. Species you allowed that did not form are named in a grey line, "Allowed but not formed". A species counts as present only if it is more than a billionth of the total, so a trace of ozone or atomic oxygen does not clutter an industrial result.
+
+A blue summary shows the total amount and mass and the heat: **Heat required** or **Heat released**, as an energy for a quantity or a power for a rate, with a line saying whether it is the reaction plus sensible heat or the heat of reaction alone. Tap the ⓘ on it to see the data source for each species: every Gibbs energy is built from an enthalpy of formation, an absolute entropy and a heat capacity correlation.
+
+Amber banners flag species left out for want of a complete heat capacity or as impossible at this temperature, a feed component used as the ideal stoichiometric phase where a more realistic one exists, and a liquid excluded because it sits below its melting point (shown in grey, since that is the app doing the right thing).
 
 ## Method
 
