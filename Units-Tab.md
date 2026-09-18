@@ -1,7 +1,6 @@
----
-title: Units
----
+# Units Tab
 
+## About
 Choose the unit for each quantity separately. There is no global SI/Imperial switch, because engineers mix bar with °C and psi with °F.
 
 Changing a unit converts what you have already typed rather than reinterpreting it, and clears any results, which were calculated in the old units.

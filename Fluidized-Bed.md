@@ -1,10 +1,7 @@
----
-title: Fluidized Bed
-summary: >
-  Sizes a fluidized bed: the velocity at which it lifts, the velocity at
-  which it blows out, where the gas you have sits between them, and the
-  pressure drop that follows.
----
+# Fluidized Bed
+
+## About
+Sizes a fluidized bed: the velocity at which it lifts, the velocity at which it blows out, where the gas you have sits between them, and the pressure drop that follows.
 
 ## What This Models
 

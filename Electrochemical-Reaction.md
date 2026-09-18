@@ -1,5 +1,6 @@
 # Electrochemical Reaction
 
+## About
 A reaction driven by electricity, or driving it. Balances the equation as the Reaction mode does, then reports the cell voltage, the electrical energy, the heat, and the current for a monopolar or bipolar stack.
 
 ## What This Models

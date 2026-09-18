@@ -1,10 +1,7 @@
----
-title: Phase Equilibrium
-summary: >
-  One chemical changes state — heated, cooled, compressed, expanded or
-  throttled. Give the amount as a quantity for a sealed vessel or as a rate
-  for a flowing stream; finds the final state and the heat and work.
----
+# Phase Equilibrium
+
+## About
+One chemical changes state — heated, cooled, compressed, expanded or throttled. Give the amount as a quantity for a sealed vessel or as a rate for a flowing stream; finds the final state and the heat and work.
 
 ## What This Models
 

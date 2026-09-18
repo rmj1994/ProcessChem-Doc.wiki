@@ -1,9 +1,7 @@
----
-title: Vessel Heater
-summary: >
-  A sealed rigid vessel is heated or cooled. Finds the resulting pressure,
-  phase and liquid level, and flags the liquid-full overpressure hazard.
----
+# Vessel Heater
+
+## About
+A sealed rigid vessel is heated or cooled. Finds the resulting pressure, phase and liquid level, and flags the liquid-full overpressure hazard.
 
 ## What This Models
 

@@ -1,10 +1,7 @@
----
-title: Reaction
-summary: >
-  Enter the reactants and products of a reaction you already know; balances
-  it, applies your excess and conversion, and reports the outlet amounts
-  with the heat of reaction and the equilibrium constant.
----
+# Reaction
+
+## About
+Enter the reactants and products of a reaction you already know; balances it, applies your excess and conversion, and reports the outlet amounts with the heat of reaction and the equilibrium constant.
 
 ## What This Models
 

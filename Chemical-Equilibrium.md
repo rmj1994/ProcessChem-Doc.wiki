@@ -1,5 +1,6 @@
 # Chemical Equilibrium
 
+## About
 Enter any set of components and amounts; finds which compounds are most stable at a chosen temperature and pressure, with the composition, phases and heat duty.
 
 ## What This Models

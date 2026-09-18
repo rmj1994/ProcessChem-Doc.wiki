@@ -1,5 +1,6 @@
-# Case
+# Case Tab
 
+## About
 Real-world scenarios, each with its own inputs and its own answer, instead of one general form.
 
 Pick a case from the dropdown and the form becomes that case's: a vessel being heated asks for its geometry and contents, a fluidized bed asks for the solid and the gas fluidizing it. The ⓘ beside the dropdown lists every case, and describes the selected one once you have chosen.

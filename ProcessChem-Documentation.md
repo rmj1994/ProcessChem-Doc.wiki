@@ -1,7 +1,6 @@
----
-About
----
+# ProcessChem Documentation
 
+## About
 ProcessChem is a chemical process engineering calculator. This wiki is the documentation behind every ⓘ icon in the app, published so it can be read, linked to, and searched outside it too.
 
 ## Tabs
@@ -25,6 +24,6 @@ ProcessChem is a chemical process engineering calculator. This wiki is the docum
 - [Fluidized Bed](Fluidized-Bed) — sizes a fluidized bed
 - [Heat Exchanger](Heat-Exchanger) — two streams exchanging heat
 
-## About this documentation
+## Contributing
 
-This wiki is generated from the `docs/` folder in the app's own source repository — editing a page here directly will be overwritten the next time it's published. See the source repository for how to contribute a change.
+This wiki is the documentation's only home: edit the pages here directly.

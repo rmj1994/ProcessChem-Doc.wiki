@@ -1,10 +1,7 @@
----
-title: Heat Exchanger
-summary: >
-  Two streams exchange heat: one cools, the other warms by the same amount.
-  Give the duty, or one outlet temperature, and it finds the rest — and
-  refuses a pairing that would need heat to flow backwards.
----
+# Heat Exchanger
+
+## About
+Two streams exchange heat: one cools, the other warms by the same amount. Give the duty, or one outlet temperature, and it finds the rest — and refuses a pairing that would need heat to flow backwards.
 
 ## What This Models
 

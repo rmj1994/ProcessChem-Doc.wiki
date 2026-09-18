@@ -1,7 +1,6 @@
----
-title: Thermo
----
+# Thermo Tab
 
+## About
 Three ways of asking what happens to a substance, chosen from the dropdown.
 
 **[Phase Equilibrium](Phase-Equilibrium) / Flash** — one chemical changing state: heated, cooled, compressed, expanded or throttled. Give the amount as a quantity for a sealed vessel or as a rate for a flowing stream, and the basis decides which. Finds the final state with the heat and work.

@@ -1,10 +1,7 @@
----
-title: Heater
-summary: >
-  Heats or cools a batch or a stream at constant pressure. Give a final
-  temperature and it finds the duty, or give a duty and it finds the
-  temperature reached — melting and boiling included.
----
+# Heater
+
+## About
+Heats or cools a batch or a stream at constant pressure. Give a final temperature and it finds the duty, or give a duty and it finds the temperature reached — melting and boiling included.
 
 ## What This Models
 
