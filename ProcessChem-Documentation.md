@@ -12,6 +12,10 @@ Every page follows the same shape: **About** first, then the inputs, what comes 
 - [Case](Case-Tab) — real-world scenarios, each with its own inputs
 - [Units](Units-Tab) — per-quantity unit choice and the Normal-flow reference
 
+## Keeping your work
+
+- [Saving and opening](Saving-and-Opening) — what Open and Save keep, and how to save a case to a file that survives deleting the app
+
 ## Thermo modes
 
 - [Phase Equilibrium](Phase-Equilibrium) — one chemical changing state
