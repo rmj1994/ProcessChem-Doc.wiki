@@ -10,11 +10,9 @@ Type a name or formula, set the pressure and temperature, and tap Calculate Prop
 ## Inputs
 **Component** chooses between a Single Component and a Multi Component mixture (see [Mixtures](#mixtures)).
 
-**Name or Formula** takes a common name, a formula, a CAS number or a synonym. As you type, a list of matching chemicals appears under the field; tap one to fill it in. The list matches each compound's primary name and its formula, so a synonym such as "caustic soda" suggests nothing, though typing it in full and calculating still finds it.
+**Name or Formula** takes a common name, a formula, a CAS number or a synonym. As you type, a list of matching chemicals appears under the field; tap one to fill it in
 
-**Pressure** and **Temperature** start at 1.0 bar and 20.0 °C, in whichever units you have chosen on the [Units](Units-Tab) tab. The fields accept only numbers: any other character is removed and the field says "Only numbers are allowed". An empty or unreadable field is reported by name, so you know which of the two is wrong.
-
-Changing the chemical clears the results. Editing the pressure or temperature (once you leave the field) or changing a unit replaces them with a prompt to calculate again, so a result is never left on screen under inputs that no longer match it.
+**Pressure** and **Temperature** start at 1.0 bar and 20.0 °C, in whichever units you have chosen on the [Units](Units-Tab) tab
 
 ## Properties
 The tool returns density and phase, heat capacity, viscosity, thermal and electrical conductivity, enthalpy of vaporisation, compressibility factor, surface tension, and the enthalpy and Gibbs energy of formation. Each value sits on its own card. Whether it moves with the pressure and temperature you entered depends on what it is.
