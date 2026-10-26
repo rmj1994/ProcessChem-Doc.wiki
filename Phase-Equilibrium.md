@@ -3,24 +3,41 @@
 ## About
 One chemical changes state — heated, cooled, compressed, expanded or throttled. Give the amount as a quantity for a sealed vessel or as a rate for a flowing stream; finds the final state and the heat and work.
 
+![Inputs](images/screens/phase-inputs.jpg) ![Results](images/screens/phase-results.jpg)
+
 ## What This Models
 
 A substance moving from one state to another, either as a fixed amount in a vessel or piston, or as a steady stream through a device. Both are the same equation of state answering the same question; what separates them is whether you have a quantity or a rate.
 
 ## Inputs
-**Component** and **Name or Formula** choose the chemical, or a mixture of up to 6, exactly as on the [Property](Property-Tab#inputs) tab. The default is Nitrogen.
+The form is three cards, **Substance**, **Start** and **Process**, with **Calculate** pinned at the bottom. Every number has its own unit menu beside it, starting in the unit chosen on the [Units](Units-Tab) tab.
 
-**Amount as** is the one dropdown that decides everything else. Its seven choices are Mass, Moles and Volume (a quantity, for a vessel) and Mass flow, Molar flow, Volumetric flow and Normal Volumetric Flow (a rate, for a stream). Type the value beside it, in the unit chosen on the [Units](Units-Tab) tab. Switching between a quantity and a rate carries the chemical and the starting temperature and pressure across, so the form does not reset.
+### Substance
 
-**Initial Temperature** and **Initial Pressure** (inlet, for a stream) start at 20 °C and 1 bar.
+**Single substance** or **Mixture** is the switch at the top. For a single substance, type it in **Name or formula**; suggestions appear as you type, and chemicals you used recently are offered as chips. The default is Nitrogen.
 
-**Specify** pins down the final state. On a quantity basis you can give the final temperature, pressure or volume; on a rate basis only the outlet temperature or pressure, since a stream has no volume of its own. The default is a final pressure of 10 bar.
+For a **Mixture**, name each component in its own row, up to 6, with **+ Add component** for another row and ✕ to remove one. **Given as** says what the numbers beside the names are:
 
-**Calculation type** (labelled **Device / process** for a stream) is the path taken: Constant Volume, Constant Temperature, Constant Pressure, Adiabatic (Isentropic) or Isenthalpic (Throttle). Constant Volume is offered for a quantity only. A type that contradicts what you pinned down is greyed out rather than removed, so it stays visible why it is unavailable: a specified final temperature rules out Constant Temperature and Isenthalpic, a specified final pressure rules out Constant Pressure, and a specified final volume rules out Constant Volume. If your current choice becomes unavailable, it is cleared and a hint explains why.
+- **Mole %** or **Mass %**: shares. Type every share but the last; the last is whatever makes 100 %, and the total reads "Total 100 % ✓" once every name and share is in. Switching between the two converts the shares you typed.
+- **Amounts**: each component's own amount. One menu sets the unit for all of them, grouped by kind (mass, moles, volume and the four flows), and the total is their sum, so the **Amount as** chips and the amount field below are hidden. A volume is each component as the pure substance at the start temperature and pressure, converted to moles when you press Calculate.
 
-**Isentropic efficiency (%)** appears only for Adiabatic. 100 % is the reversible ideal; a real compressor or turbine is lower.
+**Amount as** is the row of chips that decides everything else. Its seven choices are **Mass**, **Moles** and **Volume** (a quantity, for a vessel) and **Mass flow**, **Molar flow**, **Volumetric flow** and **Normal flow** (a rate, for a stream). Type the value in the field under the chips. Switching between a quantity and a rate carries the chemical and the starting temperature and pressure across, so the form does not reset.
 
-Press **Calculate** to solve. Editing any input, or changing a unit, clears the result.
+### Start
+
+**Temperature** and **Pressure**, side by side, starting at 20 °C and 1 bar. On a rate basis they are the inlet conditions.
+
+### Process
+
+**Held constant** is the path taken: **Pressure**, **Volume**, **Temperature**, **Adiabatic (isentropic)** or **Isenthalpic (throttle)**. **Volume** is offered for a quantity only. The default is adiabatic.
+
+**End point you know** pins down the final state. On a quantity basis it is **Final T**, **Final P** or **Final V**; on a rate basis only **Outlet Temperature** or **Outlet Pressure**, since a stream has no volume of its own. Type the value in the field under it. The default is a final pressure of 10 bar.
+
+A path that contradicts the end point you chose is greyed out rather than removed, so it stays visible why it is unavailable: a final temperature rules out holding the temperature and the isenthalpic throttle, a final pressure rules out holding the pressure, and a final volume rules out holding the volume. If your current choice becomes unavailable, it is cleared and an amber hint explains why.
+
+**Isentropic efficiency** appears only for adiabatic. 100 % is the reversible ideal; a real compressor or turbine is lower.
+
+Press **Calculate**. The results open on their own screen; **Edit** on the **Inputs** strip at the top takes you back to the form. [Getting Around](Getting-Around) explains how the screens fit together.
 
 ## The Amount Decides Which
 
@@ -30,7 +47,7 @@ Enter a mass, a number of moles or a volume and this is a closed system: a fixed
 
 Constant volume is offered only for a quantity. A flowing stream has no volume of its own, only a rate, so holding it constant means nothing — and for the same reason a final volume can only be asked for on a quantity basis. Everything else is common to both: constant pressure, constant temperature, adiabatic with an isentropic efficiency, and isenthalpic throttling.
 
-The normal-flow reference defaults to 20 °C and 1 atm and is editable on the [Units](Units-Tab) tab. Check it against your instrument: "normal" conditions are not standardised, and a 0 °C reference reads about 7 % higher in mass terms.
+The normal-flow reference defaults to 20 °C and 1 atm and is editable under **Normal reference** on the [Units](Units-Tab) tab. Check it against your instrument: "normal" conditions are not standardised, and a 0 °C reference reads about 7 % higher in mass terms.
 
 ## Method
 
@@ -46,33 +63,39 @@ n·(U₂ − U₁) = Q + W        quantity basis (closed system)
 n is the fixed amount; ṅ the flow rate. U is internal energy, h is enthalpy — the open-system form carries h rather than U because a flowing stream does flow work on its surroundings just by moving, and h = U + Pv already accounts for it. Isenthalpic (a throttle) is the special case h₂ = h₁: no work, no heat, and the temperature still changes — the Joule–Thomson effect. Combinations that contradict each other — isenthalpic against a specified final temperature, say — are greyed out rather than silently answered.
 
 ## What comes back
-The answer is a grid of cards under a heading naming the calculation type and the chemical.
+The **Inputs** strip at the top repeats what you asked, for example "Nitrogen · 1.0 kg · adiabatic · 1.0 → 10.0 bara".
 
-For a quantity (a vessel):
+The headline card gives the larger of the two energies, in words rather than signs: **Work on fluid** or **Work by fluid** for a quantity, **Power in** or **Power out** for a stream, and **Heat in** or **Heat out** for either. Under it a sentence says what happened to the phase: "It stays gas: 20 °C → 290.2 °C", or "From liquid to gas: it crosses the boiling curve". When the crossing happens at constant pressure, the sentence adds the temperature at which it boils, "… at 99.97 °C".
+
+Three tiles follow: **Final phase** (**Outlet phase** for a stream) with its vapour share, the other energy, and **Final volume** (**Outlet flow** for a stream). Tap the ⓘ on the phase tile to see which equation of state produced it. Tap any unit on the results to show that value in another unit.
+
+For a quantity (a vessel), the cards below are:
 
 | Card | What it shows |
 | --- | --- |
-| Mass, Amount | The same quantity both ways, whichever you entered. |
-| Initial Volume, Final Volume | The volume changes in every process except constant volume, and by orders of magnitude when a liquid boils. |
-| Final Temperature, Final Pressure | The end state. |
-| Heat added (Q), Work on fluid (W) | Positive means energy added to the fluid. Tap the ⓘ for the sign convention and formula. |
-| Initial Phase, Final Phase | Tap the ⓘ to see which equation of state produced it. |
-| Initial and Final Liquid / Vapour | The split of the material between phases. |
+| Amount | Mass and Moles: the same quantity both ways, whichever you entered. |
+| Volume | Initial volume and Final volume. The volume changes in every process except constant volume, and by orders of magnitude when a liquid boils. |
+| End state | Final temperature and Final pressure. |
+| Phases | Initial and Final phase, and the liquid / vapour split at the start and at the end. |
 
 For a stream:
 
 | Card | What it shows |
 | --- | --- |
-| Mass Flow, Molar Flow | The stream both ways. |
-| Normal Flow | Read at your Normal reference, which the ⓘ names. N/A for a solid, or a fluid that is not a gas at that reference. |
-| Inlet Volumetric, Outlet Volumetric | Side by side, because for a compressor the ratio is the point and line sizing needs the outlet figure. |
-| Outlet Temperature, Outlet Pressure | The end state. |
-| Heat duty (Q̇), Shaft power (Ẇ) | Powers, in the unit chosen for Power. |
-| Inlet and Outlet Phase, Liquid / Vapour | As above. |
+| Flow | Mass flow, Molar flow and Normal flow. Normal flow is read at your Normal reference, and is N/A for a solid, or a fluid that is not a gas at that reference. |
+| Volumetric flow | Inlet and Outlet, side by side, because for a compressor the ratio is the point and line sizing needs the outlet figure. |
+| Outlet state | Temperature and Pressure. |
+| Phases | Inlet and Outlet phase, and the liquid / vapour split in and out. |
 
-A blue banner repeats the path, "From 20 °C, 1 bar to …". A single-phase state reads 100 % / 0 % or 0 % / 100 % for its liquid/vapour split. Anything in between means the state sits under the saturation dome, where temperature and pressure are no longer independent. A supercritical fluid reads N/A, because above the critical point there is no liquid-vapour boundary to be either side of.
+A single-phase state reads 100% / 0% or 0% / 100% for its liquid / vapour split. Anything in between means the state sits under the saturation dome, where temperature and pressure are no longer independent. A supercritical fluid reads N/A, because above the critical point there is no liquid-vapour boundary to be either side of.
 
-The equation of state is CoolProp's reference equation where one exists for the fluid, and Peng-Robinson where none does, which is a general cubic and less accurate, especially for liquid densities. Amber banners flag an extrapolated range or a mixture-model caveat, and a note under the result names the mixture model used.
+For a mixture, a card for each phase present at the start or the end, **Gas phase** and **Liquid phase**, lists every component with its share of that phase and its amount, **In** (at the start) beside **Out** (at the end). The **Share** menu above the table switches between mol % and mass %, and the **Amount** menu sets the unit of the amounts. Where the mixture splits into two phases, the card's title says what share of the moles that phase holds.
+
+Amber banners flag an extrapolated range or a mixture-model caveat, and a note names the mixture model used. The line **Solved with:** names the equation of state, and **Methods used** at the foot opens the methods sheet.
+
+## Equation Of State
+
+The equation of state is CoolProp's reference equation where one exists for the fluid, and Peng-Robinson where none does, which is a general cubic and less accurate, especially for liquid densities. For a single substance that has a reference equation, **Methods used** lets you switch between **Reference equation (CoolProp)** and **Peng-Robinson cubic**; the result is calculated again with your pick. A mixture is always solved with Peng-Robinson and fitted interaction parameters. [Methods and Sources](Methods-and-Sources) has more on the methods.
 
 ## Solids And Solutions
 Neither equation of state models a solid, so a chemical that is solid at your conditions is treated separately: heating or cooling it needs no equation of state, only the integral of its heat capacity. Only a **final temperature** can be asked for. A target pressure or volume is refused, because compressing a solid is a mechanical process this mode does not model. If the range would cross a melting point, or a sublimation or decomposition point, the calculation is refused rather than under-reporting the energy, because a latent heat would be needed that this mode has no data for. Use the [Heater](Heater) case, which does include melting and boiling.

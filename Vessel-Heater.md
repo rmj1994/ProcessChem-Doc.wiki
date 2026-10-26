@@ -1,41 +1,49 @@
 # Vessel Heater
 
 ## About
-A sealed rigid vessel is heated or cooled. Finds the resulting pressure, phase and liquid level, and flags the liquid-full overpressure hazard.
+A sealed rigid vessel is heated or cooled. Finds the heat needed and the resulting pressure, phase and liquid level, and flags the liquid-full overpressure hazard.
+
+![Inputs](images/screens/vessel-inputs.jpg) ![Results](images/screens/vessel-results.jpg)
 
 ## What This Models
 
 A rigid, sealed vessel whose contents are heated or cooled — fire exposure, solar gain, steam-out, loss of cooling, or an ambient swing. The vessel does not vent and does not change volume, so both the total volume and the mass inside are constant and the molar volume is fixed.
 
 ## Inputs
-The form is grouped Fluid, Vessel, Contents and Heating / cooling.
+The form opens with a **Set-up** picture of the vessel with its contents, the starting temperature ("now"), the target temperature, and the mass inside. It fills in as you type, with a **?** for the final temperature when you give the heat instead. Below it the form is grouped **Fluid**, **Vessel**, **Contents** and **Heating / cooling**. Every number has its own unit menu inside its field.
 
-**Chemical name or formula** takes a substance or a mixture, built the same way as on the [Property](Property-Tab#mixtures) tab. It opens on Propane.
+**Fluid** is a **Single substance** / **Mixture** switch. A single substance goes in **Substance**, which opens on Propane. A mixture is built the same way as on the [Property](Property-Tab) tab, with its shares given as **Mole %** or **Mass %**, or as **Amounts**: each component's own mass, in which case **Mass in vessel** steps aside and the mass is their sum.
 
-**Vessel volume from** is Direct volume or Dimensions. Direct volume asks for one **Vessel volume**, 1000 L by default. Dimensions asks for:
+**Vessel** is a **Volume** / **Dimensions** switch. Volume asks for one **Vessel volume**, 1000 L by default. Dimensions asks for:
 
-- **Inside diameter** (1 m) and **Length (tangent to tangent)** (2 m), the straight shell only, excluding the heads.
-- **Head type:** 2:1 elliptical, hemispherical or flat. Each head adds π·D³/24, π·D³/12 or nothing to the shell's π·D²·L/4.
-- **Orientation:** vertical or horizontal. It is recorded and does not change the volume or pressure here, but it sets how liquid level, wetted area and fill relate, which matters for relief and fire calculations.
+- **Inside diameter** (1 m) and **Length (tangent to tangent)** (2 m), side by side. The length is the straight shell only, excluding the heads, as its ⓘ says.
+- The head type, a switch of **Elliptical** (2:1), **Hemispherical** or **Flat**. Each head adds π·D³/24, π·D³/12 or nothing to the shell's π·D²·L/4.
+- The orientation, **Vertical** or **Horizontal**. It is recorded and does not change the volume or pressure here, but it sets how liquid level, wetted area and fill relate, which matters for relief and fire calculations. The results repeat this in amber.
 
 A flat-headed vessel needs a non-zero length, or its volume would be zero.
 
-**Contents given as** is Mass or Initial pressure. Give a **Mass in vessel** (100 kg) and the app solves the initial state from it, or give an **Initial pressure** (10 bar) and the mass is back-calculated from the equation of state. **Initial temperature** is 20 °C.
+**Contents** is a **Mass** / **Pressure** switch. Give a **Mass in vessel** (100 kg) and the app solves the initial state from it, or give an **Initial pressure** (10 bar) and the mass is back-calculated from the equation of state. **Initial temperature** is 20 °C, and sits beside the initial pressure when that is what you give.
 
-**Specify** chooses the driver: **Final temperature** (80 °C), or **Heat added / removed**, where a positive value adds heat to the contents and a negative one removes it.
+**Heating / cooling** is a **Final temperature** / **Heat added** switch. Final temperature asks for the temperature to reach (80 °C) and finds the heat. Heat added asks for **Heat added (negative to cool)** and finds the temperature reached; as the note under it says, use a negative number to cool.
 
-Press **Calculate**. Editing any input, or changing a unit, clears the answer.
+Press **Calculate**, pinned at the bottom of the screen. Editing any input, or changing a unit, clears the answer, and you are back at the inputs.
 
 ## What comes back
-The results are grouped:
+The results open on their own screen. At the top an **Inputs** strip sums up what was calculated ("Propane · 100 kg · 20 °C → 80 °C"), and **Edit** takes you back to the form.
 
-- **Vessel:** the total volume, and for a vessel given by dimensions the shell and the two heads separately. Then the contents' mass and moles.
+The answer comes first, in a dark card: **Heat to add**, with a sentence saying what the phase did, such as "Stays liquid+gas the whole way" or "Liquid+Gas at the start, liquid at the end". Tap the unit beside the number to change it. Under it is a picture of the vessel, labelled with its final phase, beside a thermometer running from the initial to the final temperature.
+
+Three tiles follow: **Final temp.**, **Final phase**, and **Per kg**, the heat divided by the mass in the vessel. Then the values, grouped:
+
+- **Vessel:** the **Vessel volume**, and for a vessel given by dimensions the **Shell** and the **Heads (2)** separately. Then the **Contents** (the mass inside) and its **Moles**.
 - **Initial state** and **Final state**, each with Temperature, Pressure, Phase and Vapour fraction ("single phase" if there is only one), and the Liquid volume, Vapour volume and Liquid fill as a percentage of the vessel. Liquid fill turns amber at 99.5 % or more.
-- **Energy:** Heat added or Heat removed, and the Pressure rise between the two states.
+- **Energy:** **Heat added** (or **Heat removed** when cooling), and the **Pressure rise** between the two states.
+
+Every value with a unit has its own unit menu; changing one changes only that row.
 
 Amber warnings appear under the values. **LIQUID-FULL** fires when heating removes the vapour space that was there at the start; see [The Liquid-Full Warning](#the-liquid-full-warning). A final pressure above 1000 bara is flagged as far beyond ordinary equipment, with a reminder that the equation of state is being extrapolated. For a mixture, a warning says the liquid and vapour volume split uses bubble- and dew-point molar volumes that sit at different pressures (the temperature glide), so treat it as an approximation. An estimated or extrapolated density is called out too, because the mass in the vessel comes straight from it.
 
-The last line names the equation of state that produced the states.
+**Solved with:** names the equation of state that produced the states. **Methods used** at the foot opens a sheet showing it; for a single substance that has a reference equation, you can switch between **Reference equation (CoolProp)** and **Peng-Robinson cubic**, and the case calculates again. See [Methods and Sources](Methods-and-Sources).
 
 ## Method
 
