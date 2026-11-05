@@ -19,13 +19,23 @@ The form is three cards, **Substance**, **Start** and **Process**, with **Calcul
 For a **Mixture**, name each component in its own row, up to 6, with **+ Add component** for another row and ✕ to remove one. **Give each component as**, a switch at the top of the mixture, says what the numbers beside the names are:
 
 - **Mole %** or **Mass %**: shares. Type every share but the last; the last is whatever makes 100 %, and the total reads "Total 100 % ✓" once every name and share is in. Switching between the two converts the shares you typed.
-- **Amounts**: each component's own amount, with the share it makes shown under it ("= 8.91 mol %"). One menu sets the unit for all of them, grouped by kind (mass, moles, volume and the four flows), and the total is their sum, so the **Amount as** chips and the amount field below are hidden. A volume is each component as the pure substance at the start temperature and pressure, converted to moles when you press Calculate.
+- **Amounts**: each component's own amount, with the share it makes shown under it ("= 8.91 mol %"). One menu sets the unit for all of them, grouped by kind (mass, moles, volume and the four flows), and the total is their sum, so the amount field below is hidden. A volume is each component as the pure substance at the start temperature and pressure, converted to moles when you press Calculate.
 
-**Amount as** is the row of chips that decides everything else. Its seven choices are **Mass**, **Moles** and **Volume** (a quantity, for a vessel) and **Mass flow**, **Molar flow**, **Volumetric flow** and **Normal flow** (a rate, for a stream). Type the value in the field under the chips. Switching between a quantity and a rate carries the chemical and the starting temperature and pressure across, so the form does not reset.
+**Amount** sets both the number and what it measures. Tap its unit (e.g. "kg") and every unit is listed, grouped by kind: **Mass**, **Moles** and **Volume** (a quantity, for a vessel) and **Mass flow**, **Molar flow**, **Volumetric flow** and **Normal flow** (a rate, for a stream). A unit of the same kind converts the number; a unit of another kind switches to it, and the field's label shows which kind you are on. Switching between a quantity and a rate carries the chemical and the starting temperature and pressure across, so the form does not reset.
 
 ### Start
 
 **Temperature** and **Pressure**, side by side, starting at 20 °C and 1 bar. On a rate basis they are the inlet conditions.
+
+### Streams
+
+**+ Add stream** (under Start) mixes up to 5 streams before the process. The Substance and Start cards then become one **Streams** card, with a row per stream, e.g. "Stream 2 · Nitrogen · 10 kg/h · 200 °C · 3 bara". Tap a row to edit that stream in a sheet: Single substance or Mixture, its amount (the same grouped unit list), temperature and pressure, plus **Remove this stream**. All streams take the same kind of amount: all quantities (a vessel) or all rates (a flow).
+
+**Mixed at** is **Lowest stream pressure** (as at a real mixing point) or **Set a pressure**. The streams are mixed with no heat added or lost: the mixed temperature is the one at which the mix holds the same enthalpy as the streams together,
+
+  Σ nᵢ (hᵢ(Tᵢ, Pᵢ) − hᵢ,ref) = n (h_mix(T, P_mix) − h_mix,ref)
+
+Each enthalpy is taken from the same reference state, the ideal gas at 25 °C and 100 Pa, where the mixture's enthalpy is the sum of its components' and no heat of mixing exists. Real heats of mixing (an acid in water) are not modelled. That mix is where the process starts, and the results open with a **Mixed feed** card: its temperature, pressure, phase and each component's mol % and amount.
 
 ### Process
 
