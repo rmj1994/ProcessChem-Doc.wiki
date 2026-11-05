@@ -30,9 +30,9 @@ Every page follows the same shape: **About** first, then the inputs, what comes 
 ## Cases
 
 - [Heater](Heater) — heats or cools a batch or stream at constant pressure
-- [Vessel Heater](Vessel-Heater) — a sealed rigid vessel heated or cooled
 - [Fluidized Bed](Fluidized-Bed) — sizes a fluidized bed
 - [Heat Exchanger](Heat-Exchanger) — two streams exchanging heat
+- [Reactor](Reactor) — plug flow, mixed flow or batch, sized from the kinetics
 
 ## Contributing
 

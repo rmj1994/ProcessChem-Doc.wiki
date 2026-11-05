@@ -18,7 +18,7 @@ The difference between Chemical Equilibrium and Reaction is who decides the prod
 ## Choosing a mode
 The tab opens on the **Choose a mode** screen, with one card per mode. Tap a card and that mode's inputs open, with its name in the header and a **‹** back arrow that returns to the cards. The **Docs ↗** pill opens the page for the mode you are in, or this page from the cards.
 
-Every mode keeps what you typed while you move between them, so going back to the cards and into another mode never loses anything. The values in each mode come back when the app starts too, but the tab itself always opens on the cards.
+Every mode keeps what you typed while you move between them, so going back to the cards and into another mode never loses anything. After a calculation, going back shows a **Continue** card at the top naming the mode and its inputs; tap it to return to that mode as you left it. The values in each mode come back when the app starts too, but the tab itself always opens on the cards.
 
 Tapping the **Thermo** tab again steps back one screen at a time: from a result to its inputs, and from the inputs to the cards.
 

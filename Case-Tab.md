@@ -10,10 +10,10 @@ Pick a case from the **All cases** list and the form becomes that case's: a vess
 These are engineering calculations with hazards attached, so each one flags what it is really for — the liquid-full vessel that gains 2.6 bar per °C, the auto-refrigeration that can embrittle a cylinder wall — rather than only returning a number.
 
 ## Cases
-- [Heater](Heater): "Heat or cool a flowing stream: find the duty or the outlet temperature"
-- [Vessel Heater](Vessel-Heater): "Heat a batch in a vessel: the energy to reach a temperature"
+- [Heater](Heater): "Heat or cool a stream, a batch or a sealed vessel: duty, outlet temperature, pressure rise"
 - [Fluidized Bed](Fluidized-Bed): "Fluidization window, pressure drop, freeboard and reaction"
 - [Heat Exchanger](Heat-Exchanger): "Two streams, one duty: outlet temperatures and approach"
+- [Reactor](Reactor): "Plug flow, mixed flow or batch: size or conversion from the kinetics"
 
 The tab opens on this list, one card per case. Once you have calculated a case, a **Continue** card above the list takes you straight back to it, with a line summing up the inputs and the answer. Tap a case and its inputs open, with the case's name in the header and a **‹** back arrow that returns to the list. Tapping the **Case** tab again also steps back one screen at a time: from a result to its inputs, and from the inputs to the list.
 
@@ -24,7 +24,7 @@ Nothing on this tab is a fixed form. Each case declares the inputs it needs, and
 - **Inputs are grouped in cards**, under headings such as Fluid, Amount, Inlet and Find. The Heat Exchanger's two streams are marked **HOT** and **COLD**. Groups you rarely need, such as the Fluidized Bed's **Bed density**, **Distributor** and **Freeboard**, open folded, with a line saying what they are set to; tap one to open it.
 - **Choices reshape the form.** A choice is a switch or a row of chips rather than a dropdown. Picking **Outlet temperature** under the Heater's **Find** asks for a duty instead of an outlet temperature, and choosing a **Round** or **Rectangular** bed changes which dimensions are asked for. Only the fields that apply are shown.
 - **Each number field has its own unit menu.** The unit starts on the one chosen on the [Units](Units-Tab) tab and follows that tab until you pick another in the field itself; from then on that field keeps its own unit, and the choice is saved with the case. Changing a field's unit converts what is already typed.
-- **Chemicals work as they do elsewhere.** A chemical field takes a name, formula, CAS number or synonym and offers matching suggestions as you type. Where a case accepts a mixture, the **Single substance** / **Mixture** switch and the mixture rows work as on the [Property](Property-Tab#mixtures) tab. In the Heater, Vessel Heater and Heat Exchanger a mixture can also be given as each component's own amount.
+- **Chemicals work as they do elsewhere.** A chemical field takes a name, formula, CAS number or synonym and offers matching suggestions as you type. Where a case accepts a mixture, the **Single substance** / **Mixture** switch and the mixture rows work as on the [Property](Property-Tab#mixtures) tab. In the Heater (also with a sealed vessel) and the Heat Exchanger a mixture can also be given as each component's own amount.
 - **Some fields explain themselves.** A field with a note carries a ⓘ beside its label; tap it for the reasoning behind the input.
 - **Lists are summary rows.** The Fluidized Bed takes up to 6 solids and up to 6 fluidizing gases. Each is shown as one row, such as "Calcium carbonate · 200 µm · sphericity 0.86 · 100 % of the bed"; tap it to edit that solid or gas in a sheet, which also has **Remove this solid** (or gas) while more than one is left. **+ Add solid** and **+ Add fluidizing gas** add a row and open it, until the limit is reached.
 
@@ -38,7 +38,7 @@ The answer opens on its own results screen:
 - A picture of the result follows where the case has one, then tiles for the next most important values and, where the case has them, charts such as the Heater's heating curve, the Heat Exchanger's temperature profiles or the Fluidized Bed's operating window.
 - The rest of the values are rows in cards, grouped the way the inputs were. The Fluidized Bed gathers its groups under **All results**, each folded until you open it.
 - Grey notes say how the answer was reached, and amber banners carry the warnings. The last line, "Solved with", names the method or data behind the answer.
-- In the Heater, Vessel Heater and Heat Exchanger, **Methods used** at the foot opens a sheet listing the methods behind the result (the heat-capacity correlations, or the Vessel Heater's equation of state) and lets you pick another where there is a choice; the case is then calculated again. See [Methods and sources](Methods-and-Sources).
+- In the Heater and the Heat Exchanger, **Methods used** at the foot opens a sheet listing the methods behind the result (the heat-capacity correlations, or, for a sealed vessel, the equation of state) and lets you pick another where there is a choice; the case is then calculated again. See [Methods and sources](Methods-and-Sources).
 
 A value shown in amber is one the case wants you to look at twice: a bed that is not fluidizing, a vessel that has gone liquid-full, a distributor that will not distribute. Every value shows its unit beside it; tap the unit to see that value in another unit. The change applies to that one value while the app is open, never to the Units tab.
 

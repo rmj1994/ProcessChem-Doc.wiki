@@ -21,7 +21,7 @@ Each tab keeps what you typed while you visit the others.
 Every screen has the same two buttons at the top right:
 
 - **Docs ↗** opens the matching page of this documentation in your browser: the tab's page on a tab's home screen, or the mode's or case's own page once one is open.
-- **⋯** opens the menu: your **Recent** saved sets, **Open a saved set…**, **Save…** and **Reset to defaults**. See [Saving and opening](Saving-and-Opening).
+- **⋯** opens the menu: your **Recent** saved sets, **Open a saved set…**, **Save…**, **Reset to defaults**, and **Appearance**, Light or Dark (remembered between launches). See [Saving and opening](Saving-and-Opening).
 
 ## The inputs screen
 Inputs are grouped into cards, such as **Fluid**, **Amount**, **Inlet** and **Find** on the Heater. Cases also start with a **Set-up** picture of the equipment that follows your numbers. Some advanced groups are folded away; tap the heading to open them.
@@ -50,4 +50,6 @@ Results replace the inputs on their own screen, read from top to bottom:
 Changing a unit on the [Units](Units-Tab) tab sends every calculation showing results back to its inputs; tap **Calculate** for an up-to-date result. A result on screen always answers the inputs in its **Inputs** strip.
 
 ## Tapping the tab again
+**Swipe back** in from the left edge of the screen, as in Safari, to go back one step: from results to the inputs, then from the inputs to the cards. Start the swipe right at the edge; a sideways drag elsewhere scrolls tables and charts as usual. On Android the system back gesture or button does the same, and leaves the app only from a top screen.
+
 Tapping the tab you are already on steps back one screen at a time. If you have scrolled down, the first tap returns to the top. After that, each tap goes back one step: from results to the inputs, then from a mode's or case's inputs to the **Choose a mode** or **All cases** cards.

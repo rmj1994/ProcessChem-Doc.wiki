@@ -12,7 +12,7 @@ A reaction you specify. You name the reactants and the products, and the coeffic
 This is the opposite of the [Chemical Equilibrium](Chemical-Equilibrium) mode. There you give a feed and the thermodynamics decides what forms. Here you have already decided what forms, and supply the conversion yourself. If you want to know whether your conversion is attainable rather than assume it, use Chemical Equilibrium.
 
 ## Inputs
-The form reads top to bottom as the equation, the compounds, the basis and the conditions, with **Calculate** pinned at the bottom.
+The form reads top to bottom as the equation, the reactants, the products, the inerts, the amounts and the conditions, with **Calculate** pinned at the bottom.
 
 ### Equation
 
@@ -22,54 +22,62 @@ If the set can be balanced more than one way, the card says so — "This set bal
 
 ### Reactants And Products
 
-**Reactants** and **Products** each have a card with a row per compound, up to 6 of each: a name (suggestions appear as you type) and a phase badge, **g**, **l** or **s**. Tap the badge to step it through gas, liquid and solid. **+ Add reactant** and **+ Add product** add a row; ✕ removes one. The default is calcination: one calcium carbonate solid giving calcium oxide (solid) and carbon dioxide (gas).
+**Reactants** and **Products** each have a card with a row per compound, up to 6 of each: a name (suggestions appear as you type) and a phase menu showing **Gas**, **Liquid** or **Solid**; tap it to pick another. **+ Add reactant** and **+ Add product** add a row; ✕ removes one. The default is calcination: one calcium carbonate solid giving calcium oxide (solid) and carbon dioxide (gas).
 
-The reference compound's row carries its amount, with a unit button. The unit menu is grouped by kind: Moles, Mass, Volume, Molar flow, Mass flow, Volumetric flow and Normal flow. Picking another unit of the same kind converts the number; picking another kind changes the basis for every amount on the form. A flow basis makes every result a rate.
+The compound the amount belongs to carries a **KEY** tag in its row. The amounts themselves are entered in the **Amounts** card (below).
 
-### Basis
+### Inerts
 
-**I have this feed** or **I need this product** (see [The Two Ways To Anchor It](#the-two-ways-to-anchor-it)). The reference compound is a reactant for a feed you have, and a product for a production you want, because only one side can be the thing you supply. Where there is more than one to choose from, **Amount given for** offers them as chips, and the amount moves to that compound's row.
+Anything that is present but does not react, such as the nitrogen in combustion air or a steam diluent, goes in its own **Inerts** card under Products, not among the reactants. Add one with **+ Add inert**, up to 3, each with a name, a phase menu and an amount with its own unit. It passes through untouched and takes no part in the balance, but it counts toward the totals, which is what it is there for. The card is always there and empty by default.
 
-Two chips sit under the switch. **Excess or extra amounts** opens the per-compound amounts and the inerts (see [Stoichiometric Or Not](#stoichiometric-or-not)). **Not all of it reacts** opens **Conversion of the limiting reactant**, in per cent. Left off, the reaction goes to complete conversion.
+### Amounts
+
+The **Amounts** card asks four questions in order, then reads the whole feed back to you.
+
+1. **What do you know?** **A feed amount** or **A product I need** (see [The Two Ways To Anchor It](#the-two-ways-to-anchor-it)).
+2. **Key reactant and its amount** (or **Key product and the amount you need**): pick the compound from the menu and type its amount, with its unit button. The key is a reactant for a feed you have, and a product for a production you want, because only one side can be the thing you supply. The unit menu is grouped by kind: Moles, Mass, Volume, Molar flow, Mass flow, Volumetric flow and Normal flow. Every amount on the form has its own unit, so the key can be in kg while another line is in mol; switching between an amount and a flow switches them all. A flow makes every result a rate.
+3. **Other reactants**: every other reactant has its own line with a menu: **Stoichiometric** (the default), **Stoichiometric excess %**, or **Fixed amount** (see [Stoichiometric, Excess Or Fixed](#stoichiometric-excess-or-fixed)). Under them, **Products already in the feed** gives each product **None in feed** (the default) or **Amount in feed**.
+4. **How much reacts?** **All of the limiting reactant** (the default, complete conversion) or **Conversion %**, the share of the limiting reactant that reacts.
+
+A summary line closes the card, for example "Feed: 1000 kmol/h CaCO₃ (key) · O₂ stoichiometric · H₂O stoichiometric + 10 % excess · limiting: CaCO₃". It says which reactant runs out first when that follows from the form. With a fixed amount it reads "limiting: found on Calculate", because only the calculation can tell.
 
 ### Conditions
 
-**Feed enters at** is **Reaction temperature** or **Its own temperature**. At the reaction temperature, the default, the feed is taken to be already there and the duty is the heat of reaction alone. Its own temperature opens a **Temperature** for the feed, 25 °C by default, and the duty then includes the sensible heat.
+**What do you know?** comes first: **Temperatures** (the default, described below) or **Heat added**.
 
-**Products leave at** gives the reaction **Temperature** and **Pressure**, 800 °C and 1.01325 bar by default. Press **Calculate**. The results open on their own screen; **Edit** on the **Inputs** strip takes you back.
+With **Heat added** you give the **Inlet** temperature and pressure and the heat added: a power for a flow, an energy for a quantity, negative to take heat out. **Adiabatic (0)** sets it to zero. The app finds the temperature at which the products leave, the one where their enthalpy exceeds the feed's by exactly the heat added. ΔH, ΔG and K are given at that temperature, and the pressure stays the inlet's. The headline is then the **Outlet temperature**, or the **Adiabatic outlet temperature** with no heat in or out. Each product keeps the phase you chose for it, so no phase change is assumed along the way. Methane burnt completely in stoichiometric air from 25 °C comes out at 2327.8 K, against the textbook 2328 K. A reaction that takes in more heat than is added would need its products colder than any data covers, and is refused with a message saying so.
+
+With **Temperatures**: **Reaction at** gives the reaction's own **Temperature** and **Pressure**, 800 °C and 1.01325 bar by default. ΔH, ΔG and K are worked out there, and the equilibrium caveat refers to it.
+
+**Feed enters at** and **Products leave at** each offer **Reaction conditions**, the default, or **Other conditions**, which opens a **Temperature** and **Pressure** of their own. Use them for a feed that comes in cold, or products that leave a cooler, without a separate calculation. The heat duty runs from the feed as it enters to the products as they leave. With both at the reaction conditions it is the heat of reaction alone; otherwise it includes heating the feed up and cooling or heating the products to their outlet temperature. Enthalpy depends only on the end states, so the path between does not change the duty. A feed given as a volume is read at the feed's conditions, and a product you need, given as a volume, at the products'. The out-of-phase notes check the feed and the products at their own conditions.
+
+Press **Calculate**. The results open on their own screen; **Edit** on the **Inputs** strip takes you back.
 
 ## The Two Ways To Anchor It
 
 **I have this feed** takes the amounts you enter and works out what comes out. **I need this product** works backwards: you name the production you want and it sizes the feed to deliver it at your conversion. If an amount you entered outright cannot reach the target, it says so and gives the most that can be made, rather than quietly delivering less.
 
-## Stoichiometric Or Not
+## Stoichiometric, Excess Or Fixed
 
-The **Excess or extra amounts** chip decides how much the form asks of you. Left off — the usual case — the reaction is taken as exactly stoichiometric: every reactant is present in precisely the ratio the balanced equation calls for, nothing is in excess, and no inert is carried. Per-compound amounts have nothing to say under that assumption, so they are hidden rather than left to be filled in.
+Each reactant other than the key is one of three things.
 
-Turn it on to describe a real feed instead: an excess of one reactant, a product already present, a compound in short supply, or a diluent passing through. Each compound other than the reference gets an amount field, and an **Inerts** list appears in the Products card. The two sections below describe them. Anything typed there applies only while the chip is on — turning it off returns the calculation to pure stoichiometry rather than quietly keeping the last numbers entered.
+- **Stoichiometric**, the default: exactly what the balanced equation needs for the key amount, so nothing of it is left over.
+- **Stoichiometric excess %**: a percentage on top of that. 20 % excess air means 1.2 times the oxygen the reaction needs, and 0 % is the same as stoichiometric. The excess is not consumed, so it appears in the outlet, which is what makes it visible in the masses.
+- **Fixed amount**: taken as entered, with its own unit. A compound can be put in short supply this way, and then it becomes the limiting reactant and the key is no longer fully converted. The result names the compound that limited it and gives its conversion; the phase tables show how much of every compound is left.
 
-## Excess And Actual Amounts
+A product is either **None in feed** or an **Amount in feed** already present, such as recycled CO₂.
 
-These apply when **Excess or extra amounts** is on. Every compound except the reference can be given either way: tap the small **Excess** / **Amount** button beside its field to switch. Excess is a percentage over what the stoichiometry requires, so 20 % excess air means 1.2 times the oxygen the reaction needs, and 0 % means exactly enough. The excess is not consumed, so it appears in the outlet — that is what makes it visible in the masses.
+Cases saved before these menus existed open with every line stoichiometric, which is how they were calculated.
 
-An actual amount is taken as entered instead, in the same unit as the reference. That means a compound can be put in short supply, in which case it becomes the limiting reactant and the reference is no longer fully converted. The result names the compound that limited it and gives its conversion; the Stream table shows how much of every compound is left.
-
-## Inerts
-
-Also only when **Excess or extra amounts** is on, an inert being by definition material beyond the stoichiometry. Anything that is present but does not react — the nitrogen in combustion air, a steam diluent — belongs in the inerts list, not among the reactants. Add one with **+ Add inert (e.g. N₂)**, up to 3, each with a name, a phase badge and an amount. It passes through untouched and takes no part in the balance, but it still counts toward the totals, which is what it is there for.
-
-## Phase Matters
-
-Each compound carries the phase on its badge, and it changes the answer. Burning methane to liquid water releases about 88 kJ per mole more than burning it to steam: that is the difference between a fuel's higher and lower heating value, and it is entirely down to which phase you pick.
-
-## What comes back
-The **Inputs** strip repeats the equation and the reference amount, for example "CaCO₃ → CaO + CO₂ · 5 mol calcium carbonate".
+## Results
 
 The headline card gives the **Heat duty** (a power on a flow basis), with a line saying whether the reaction "Needs heat: endothermic" or "Releases heat: exothermic", and which compound was the limiting reactant. Under it an energy diagram draws the reactants and the products as two levels with ΔH between them, "energy taken in" or "energy released".
 
 Three tiles follow: **ΔH** and **ΔG**, per mole of reaction as written at your temperature, and **K_eq**, the dimensionless equilibrium constant, with a word on what it means: "goes to completion", "goes partway" or "hardly goes". Tap a unit to show the value in another.
 
-The **Stream** card lists every compound, inerts included, with **In** (the feed) beside **Out** (the outlet), each a share of the stream and an amount, and a **Total** row. The **Share** menu above the table switches between mol % and mass %; the **Amount** menu takes any amount or mass unit.
+One table per phase, **Gas phase**, **Liquid phase** and **Solid phase**, lists the compounds in that phase, inerts included, with **In** (the feed) beside **Out** (the outlet). Each is a share of that phase and an amount, and each table has a **Total** row. A side with nothing in that phase shows "–" for its shares. The **Share** menu above each table switches between mol % and mass %; the **Amount** menu takes any amount or mass unit. The **Whole stream** card then gives the total moles and mass in and out across all phases.
+
+The phase of each compound is the one picked on the form: Reaction does not work out phases. Where a compound is picked in a phase it would not normally be in at the feed or reaction conditions, an amber note says so and why: "H₂O is picked as liquid, but at 900 °C, 1.01325 bar it is normally a gas (it is above its critical point (373.9 °C))". The reasons are the melting point, the boiling point at the pressure, sublimation, or the critical point. The note never stops the calculation, because a "liquid" can be meant, such as a dissolved salt or a higher-heating-value basis.
 
 The **Reaction** card then gives:
 

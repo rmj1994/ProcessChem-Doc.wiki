@@ -75,5 +75,8 @@ It is independent of the tab's own choices. Looking a figure up from a datasheet
 
 Quantities whose units need a chemical's molecular weight to convert (specific heat capacity, and the enthalpy and Gibbs energy of formation) are left out, because a general converter has no substance to take the weight from.
 
+## Appearance
+**Appearance** in the **⋯** menu (on every tab) switches the app between **Light** and **Dark**. The screens are rebuilt in the new colours straight away, keeping everything you typed (a result on screen is calculated again with **Calculate**), and the choice is remembered the next time the app starts. The set-up pictures keep their light background in both.
+
 ## Saving your choices
 The **⋯** menu in the header saves and opens your unit choices. **Save…** stores every unit choice and the Normal reference together under a name of up to 40 characters, up to 25 sets, either **In the app** or in **Files / iCloud** as a file; saving under an existing name replaces it. Sets saved in the app are listed under **Recent** at the top of the menu, and **Open a saved set…** lists them all. The set you last saved or opened comes back when the app starts, and units are restored before any other tab so the values on those tabs land in the right units. **Reset to defaults** returns every quantity to the Process (default) preset and the reference to 20 °C and 1 atm, and leaves your saved sets untouched. Sets saved in the app are deleted with it, so keep a file of anything you want to keep; see [Saving and opening](Saving-and-Opening).

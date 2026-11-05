@@ -12,6 +12,8 @@ Every number ProcessChem shows can tell you where it came from: the ⓘ beside a
 - **NASA CEA** thermodynamic data for 1,820 species, used where the other libraries have none.
 - **Tabulated data** for the cement clinker minerals (from Barin, *Thermochemical Data of Pure Substances*) and curated values for plastics.
 - **Laliberté** electrolyte-solution model for aqueous solutions such as sodium hydroxide in water.
+- **Exposure limits**: Norway's legal limit values from *forskrift om tiltaks- og grenseverdier*, vedlegg 1 (Lovdata, NLOD 2.0), and Ontario's from the *chemicals* library; see [Health and safety data](Property-Tab#health-and-safety-data).
+- **NRTL** activity-coefficient model with fitted ChemSep pair data, and **UNIFAC** group contribution (DDBST group table) where no fitted pair exists, for liquids that hydrogen bond, such as alcohols and water.
 
 The [Property](Property-Tab) page lists what can be looked up and what each value reads when no data exist.
 
@@ -45,7 +47,7 @@ Most results end with a **Methods used** row: "See or change how this was calcul
 | [Chemical Equilibrium](Chemical-Equilibrium) | **Method** (Gibbs energy minimisation over the allowed species) and **Species data**, the source of each species' data | Nothing; what changes the answer is which species are allowed |
 | [Reaction](Reaction), [Electrochemical Reaction](Electrochemical-Reaction) | **Method** (ΔH, ΔG and K from each species' formation data at the reaction temperature) and **Thermochemical data**, one record per species | Nothing; each species has one record |
 | [Heater](Heater), [Heat Exchanger](Heat-Exchanger) | **Heat capacity** for each phase of each substance (on the Heat Exchanger, of the hot and the cold stream) | The heat-capacity correlation for that phase, where there is more than one. A mixture uses ideal mixing of each component's own correlations, with nothing to pick. |
-| [Vessel Heater](Vessel-Heater) | **Equation of state** for the substance | **Reference equation (CoolProp)** or **Peng-Robinson cubic**, for a substance with a reference equation |
+| [Heater, sealed vessel](Heater#vessel-sealed) | **Equation of state** for the substance | **Reference equation (CoolProp)** or **Peng-Robinson cubic**, for a substance with a reference equation |
 
 The [Fluidized Bed](Fluidized-Bed) has no **Methods used** row, and on [Property](Property-Tab) each value's method is changed from its own ⓘ sheet instead.
 

@@ -12,23 +12,28 @@ The thermodynamics of an electrochemical cell: what voltage a reaction needs to 
 It works in both directions and tells them apart itself. A reaction with a positive Gibbs energy has to be driven — an electrolyser. One with a negative Gibbs energy drives — a battery or fuel cell. The equations are the same; only the wording changes.
 
 ## Inputs
-The form reads top to bottom as the set-up, the reaction, how much, the cell and the conditions, with **Calculate** pinned at the bottom. Most of it is the [Reaction](Reaction#inputs) form, and behaves as described on that page. The defaults differ, opening on water electrolysis, 2H₂O → 2H₂ + O₂, with 1 mol/s of water fed at 25 °C.
-
-**Set-up** is a picture of the cell, with the products named at their electrodes.
+The form reads top to bottom as the reaction, how much, the cell and the conditions, with **Calculate** pinned at the bottom. Most of it is the [Reaction](Reaction#inputs) form, and behaves as described on that page. The defaults differ, opening on water electrolysis, 2H₂O → 2H₂ + O₂, with 1 mol/s of water fed at 25 °C.
 
 **Equation** is the balanced equation with its element-by-element check line, as on the Reaction page.
 
-**Reactants and products** is folded under one row; tap it to open the compound rows, with their phase badges, **+ Add reactant**, **+ Add product** and, when extra amounts are on, the inerts.
+**Reactants and products** is folded under one row; tap it to open the compound rows, with their phase menus, **+ Add reactant** and **+ Add product**. The key compound carries a **KEY** tag.
 
-**How much** is **I have this feed** or **I need this product**, chips to choose the reference compound where there is more than one, and its amount in a field labelled after it, such as "H₂O fed" or "H₂ produced", with a unit button. Under it, **Excess or extra amounts** and **Not all of it reacts** work as on the Reaction page.
+**Inerts** is its own card, as on the Reaction page.
+
+**How much** opens with **Set by**: **Feed and conversion** (the default) or **Current and voltage**.
+
+With **Current and voltage** you give the **Current** (A, kA or MA) and the **Voltage**, which is for **The whole stack** or **One cell**. Reactants are supplied as needed: the current sets how fast the reaction runs, by Faraday's law, ξ = cells × I × efficiency / (z F) for a bipolar stack and I × efficiency / (z F) for a monopolar one. The results then lead with what is produced at that current, the power (current × voltage), the cell voltage and the energy per kg, then **Where the voltage goes**: a bar splitting each cell's voltage into the reversible voltage the reaction needs, the bath's resistance, the other losses and the rest, the electrodes' overpotential. Below it, the heat the cells make above the thermoneutral voltage, and what is lost outside them. A voltage too low to drive the electrolysis at that current is refused, naming the least it needs. At 1000 A and 1.9 V, water electrolysis uses 50.5 kWh per kg of hydrogen.
+
+With **Feed and conversion**, **How much** asks the same four questions as the Reaction page's Amounts card: **What do you know?** (a feed amount or a product I need), the **key reactant** or **key product** and its amount with a unit button, each other reactant as **Stoichiometric**, **Stoichiometric excess %** or **Fixed amount** (and products already in the feed), and **How much reacts?**, followed by a one-line summary of the feed. See [Reaction](Reaction#amounts).
 
 **Cell** opens with the line "Electrons are counted from the oxidation states of the balanced equation." Then:
 
 - **Cells in the stack** is a whole number, at least 1. The default is 1.
 - **Current efficiency** is the share of the charge doing the intended reaction, in per cent, greater than 0 and at most 100. At 100 % every electron makes product. Below it, extra current is needed for the same output, so the current and the electrical power scale by 100 divided by the efficiency, while the reversible voltage does not change.
 - **Wiring** is **Monopolar** (parallel) or **Bipolar** (series); see [Monopolar And Bipolar](#monopolar-and-bipolar).
+- **Voltage losses** (optional, with **Current and voltage**) opens the bath per cell (its **Conductivity**, the **Electrode area** and the **Gap** between the electrodes) and **Other losses** for the busbars and contacts, one voltage for the stack. The bath's resistance is gap ÷ (conductivity × area). Its voltage drop is the cell current × that resistance, and its heat stays in the cell. The heat of the other losses is released outside the cells. Leave them empty to see all the losses as one overpotential.
 
-**Conditions** is **Feed enters at** and **Products leave at**, as on the Reaction page.
+**Conditions** is **What do you know?**, then **Reaction at**, **Feed enters at** and **Products leave at**, as on the [Reaction](Reaction#conditions) page. With **Heat added**, the electricity into the cells enters the energy balance with the heat: at the current and voltage you gave, or, set by the feed, at the reversible voltage. A cell at the thermoneutral voltage with no heat added leaves at its inlet temperature.
 
 An impossible entry, such as zero cells or an efficiency of 120 %, is refused with a message saying what is wrong.
 
@@ -57,26 +62,59 @@ The **Cell** card then gives:
 | Volts per electron | The reversible voltage divided by the electrons. It is there as a check: a count that is double or half what the reaction needs gives a number an engineer recognises as wrong, rather than one that is merely unfamiliar. |
 | Reversible voltage, Thermoneutral voltage | E_rev and E_tn from the relations below. |
 | Stack voltage | The voltage across the whole stack, from the wiring. |
-| Electrical energy (ΔG) | Energy per mole of reaction as written. |
-| Reversible heat (TΔS) | The heat exchanged, labelled absorbed (an endothermic cell) or released. |
+| Electrical work, ΔG (per mol of reaction) | The electrical work, in kJ/mol, to run the equation once as written. It is not a total and not a power (see [Per mole, per hour, per kg](#per-mole-per-hour-per-kg)). |
+| Reversible heat, TΔS (per mol of reaction) | The heat exchanged per mole of reaction, labelled absorbed (an endothermic cell) or released. |
+| Electrical energy (min.) for this amount | On a batch basis only: ΔG × the moles of reaction ÷ the current efficiency, the least electrical energy for the amount you gave. |
 | Wiring | The cell count and whether it is series or parallel, on a flow basis. |
 
-**Methods used** shows the method and where each compound's data came from. **The reaction** at the foot folds away the reaction's own result — heat duty, ΔH, ΔG and K, the Stream table and the Reaction card — exactly as on the [Reaction](Reaction#what-comes-back) page; tap it to open. An amber note appears if the reversible voltage falls outside the 0.5–5 V that practical cells occupy.
+**Methods used** shows the method and where each compound's data came from. **The reaction** at the foot folds away the reaction's own result — heat duty, ΔH, ΔG and K, the Gas, Liquid and Solid tables with the whole-stream totals, and the Reaction card — exactly as on the [Reaction](Reaction#results) page; tap it to open. An amber note appears if the reversible voltage falls outside the 0.5–5 V that practical cells occupy.
 
 ## Method
 
-Two relations carry everything, plus Faraday's law for the current.
+An electrochemical cell turns the Gibbs energy of a reaction into electrical work, or electrical work into Gibbs energy. Everything on the results screen follows from four relations: two from thermodynamics, one from counting electrons, and Faraday's law.
 
 ## Key Relations
 
 ```
-E_rev = −ΔG/(zF)     reversible voltage — what thermodynamics demands
-E_tn = −ΔH/(zF)      thermoneutral — cell neither heats nor cools
-z·F·(E_tn − E_rev) = TΔS   heat exchanged, per mole reacted
-I = ṅ_rxn·z·F         Faraday's law — a rate of reaction is a current
+E_rev = |ΔG| / (z·F)        reversible voltage — the least an electrolyser needs (or the most a fuel cell gives)
+E_tn  = |ΔH| / (z·F)        thermoneutral voltage — the cell neither heats nor cools
+z·F·(E_tn − E_rev) = TΔS    heat exchanged reversibly, per mole of reaction
+I = z·F·ξ̇ / η               Faraday's law — a rate of reaction is a current
+P_min = I·V_stack = |ΔG|·ξ̇ / η    the least electrical power
 ```
 
-z is the electron count, F Faraday's constant, ṅ_rxn the molar rate of reaction. The heat TΔS is absorbed by an electrolyser, released by a fuel cell. Give the amount as a flow to get ṅ_rxn and so a current; a batch has no rate in it and so has no current.
+- **ΔG, ΔH, ΔS** are the reaction's Gibbs energy, enthalpy and entropy change at the reaction temperature, per mole of reaction as written, from the same data as the [Reaction](Reaction) page.
+- **z** is the number of electrons transferred per mole of reaction as written, counted from oxidation states (see [The Electrons Are Counted For You](#the-electrons-are-counted-for-you)).
+- **F** = 96,485 C/mol is Faraday's constant, the charge on a mole of electrons.
+- **ξ̇** is the rate of reaction, moles of reaction per second, from the amount you gave on a flow basis.
+- **η** is the current efficiency, as a fraction: below 1, part of the charge does something else, so more current is needed for the same product.
+
+**Why two voltages.** ΔG is the part of the reaction's energy that has to be delivered as electrical work: no cell can run below E_rev. ΔH is the whole energy change. The difference, TΔS, is heat. An electrolyser running between E_rev and E_tn takes that heat from its surroundings and cools. Above E_tn every extra volt becomes heat in the cell. Real electrolysers run above E_tn because of overpotentials and resistance, which this page does not model (see [What This Does Not Do](#what-this-does-not-do)).
+
+## Per Mole, Per Hour, Per kg
+
+The results give the same energy three ways, and they are easy to mix up.
+
+- **Per mole of reaction** (kJ/mol): ΔG and TΔS in the Cell card. "One mole of reaction" means running the balanced equation once as written. For 2 AlCl₃ → 2 Al + 3 Cl₂ that is 2 mol of AlCl₃ consumed, 2 mol of Al and 3 mol of Cl₂ made. It does not depend on how much you make.
+- **Per unit time** (W, kW): **Power (min.)** = ΔG × the rate of reaction ÷ η. Only a flow has a rate, so only a flow gives a current and a power.
+- **Per kg of product** (kWh/kg): **Energy per kg** = power ÷ the product's mass flow, or ΔG ÷ (η × the product's mass made per mole of reaction). This is the figure usually quoted for an electrolysis process.
+
+On a batch basis the Cell card adds the total for your amount: ΔG × moles of reaction ÷ η, in J, kJ or MJ.
+
+## Worked Example: Aluminium From Aluminium Chloride
+
+1 kg/h of aluminium from solid aluminium chloride, 25 °C, 1.01325 bar, one cell, 100 % current efficiency, set as **A product I need**, aluminium 1 kg/h:
+
+1. **Balance.** 2 AlCl₃ → 2 Al + 3 Cl₂.
+2. **Electrons.** Aluminium goes from +3 to 0 and chlorine from −1 to 0. Two aluminium atoms take 3 electrons each, so z = 6 per mole of reaction.
+3. **Rate of reaction.** 1 kg/h ÷ 26.98 g/mol = 37.06 mol Al/h. The equation makes 2 Al per mole of reaction, so ξ̇ = 18.53 mol/h = 0.005148 mol/s.
+4. **Gibbs energy.** ΔG = +1,257 kJ/mol and ΔH = +1,408 kJ/mol, so TΔS = 151 kJ/mol is absorbed.
+5. **Voltages.** E_rev = 1,257,000 ÷ (6 × 96,485) = 2.17 V. E_tn = 1,408,000 ÷ (6 × 96,485) = 2.43 V.
+6. **Current.** I = 6 × 96,485 × 0.005148 = 2,980 A.
+7. **Power.** P_min = 2,980 A × 2.17 V = 6.47 kW, the same as 1,257 kJ/mol × 0.005148 mol/s.
+8. **Per kg.** 6.47 kW ÷ 1 kg/h = 6.47 kWh/kg of aluminium.
+
+The 1,257 kJ/mol is per mole of reaction, not per hour: it is the electrical work to make 2 mol (54 g) of aluminium. With 3 cells in series (bipolar) the stack voltage is 3 × 2.17 = 6.51 V and each cell carries 2,980 ÷ 3 = 993 A. The power is the same. Your numbers will differ slightly with the phases and temperature you choose: molten AlCl₃ at a higher temperature gives a smaller ΔG.
 
 ## Monopolar And Bipolar
 
