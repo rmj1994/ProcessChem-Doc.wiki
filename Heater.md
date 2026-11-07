@@ -1,7 +1,7 @@
 # Heater
 
 ## About
-Heats or cools a batch or a stream at constant pressure, or the contents of a sealed vessel. Give an outlet temperature and it finds the duty, or give a duty and it finds the temperature reached, with melting and boiling included. With **Vessel: Sealed**, it also finds the pressure rise and the liquid level, and flags the liquid-full overpressure hazard.
+Heats or cools a batch or a stream at constant pressure, or the contents of a sealed vessel. Give an outlet temperature and it finds the duty, or give a duty and it finds the temperature reached, with melting, boiling and sublimation included. With **Vessel: Sealed**, it also finds the pressure rise and the liquid level, and flags the liquid-full overpressure hazard.
 
 ![Inputs](images/screens/heater-inputs.jpg) ![Results](images/screens/heater-results.jpg)
 
@@ -38,7 +38,7 @@ A **Heating curve** (or **Cooling curve**) card plots temperature against the he
 Then the values, grouped:
 
 - **Duty:** Heat duty (a stream) or Heat required (a batch). When the range crosses a phase change it is split into *of which sensible* and *of which latent*. **Mean heat capacity (sensible)** is shown for checking a duty by hand.
-- **Conditions:** **Initial → final temperature** and **Initial → final phase** on one row each, and a **Melting point** or **Boiling point** line for each transition crossed.
+- **Conditions:** **Initial → final temperature** and **Initial → final phase** on one row each, and a **Melting point**, **Boiling point** or **Sublimation point** line for each transition crossed.
 - **Amount:** the same amount every way, whichever basis you entered: mass, moles, and the volume at inlet conditions where a density exists. On a stream they are flows.
 
 Every value with a unit has its own unit menu; changing one changes only that row.
@@ -55,7 +55,7 @@ A mixture is accepted as long as **no component melts or boils inside the range 
 
 ## Phase Changes Are Included
 
-Unlike the [Thermo](Thermo-Tab) tab, which refuses a range that crosses a melting or boiling point, this case walks the range in segments — integrating the solid, liquid or gas heat capacity as appropriate — and adds the latent heat at each boundary it crosses.
+Unlike the [Thermo](Thermo-Tab) tab, which refuses a range that crosses a melting or boiling point, this case walks the range in segments — integrating the solid, liquid or gas heat capacity as appropriate — and adds the latent heat at each boundary it crosses. A solid below its triple-point pressure never melts: it sublimes in one step where its sublimation pressure equals the pressure, for example AlCl₃ at about 182 °C and CO₂ at −78.5 °C at 1 atm. Heating AlCl₃ from 20 °C to 250 °C at 1 atm takes 139.8 kJ/mol, of which 118.4 kJ/mol is the sublimation at 182 °C. Each latent heat is chosen so that both ends sit on one reference; see [One enthalpy reference](Methods-and-Sources#one-enthalpy-reference).
 
 ## Key Relations
 
