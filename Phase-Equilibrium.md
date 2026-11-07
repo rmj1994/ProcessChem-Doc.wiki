@@ -35,7 +35,7 @@ The form opens with a **Streams** card holding one row, "Stream 1 · Nitrogen", 
 
   Σ nᵢ (hᵢ(Tᵢ, Pᵢ) − hᵢ,ref) = n (h_mix(T, P_mix) − h_mix,ref)
 
-Each enthalpy is taken from the same reference state, the ideal gas at 25 °C and 100 Pa, where the mixture's enthalpy is the sum of its components' and no heat of mixing exists. Real heats of mixing (an acid in water) are not modelled. That mix is where the process starts, and the results open with a **Mixed feed** card: its temperature, pressure, phase and each component's mol % and amount.
+Each enthalpy is taken from the same reference state, the ideal gas at 25 °C and 100 Pa, where the mixture's enthalpy is the sum of its components' and no heat of mixing exists. Real heats of mixing (an acid in water) are not modelled. A stream that is solid at its own temperature and pressure, such as dry ice at −70 °C and 1 bar, is placed on the same scale through its triple point, as described under solids below, so its heat to melt or sublime is part of the balance; the Mixed feed card says so. When the mix holds liquid and a component ends below its melting point (AlCl₃ condensing out of a cold mix), the card warns that it would really be solid: the equation of state treats it as liquid and leaves out its heat of fusion, so the mixed temperature is somewhat low. That mix is where the process starts, and the results open with a **Mixed feed** card: its temperature, pressure, phase and each component's mol % and amount.
 
 ### Process
 
