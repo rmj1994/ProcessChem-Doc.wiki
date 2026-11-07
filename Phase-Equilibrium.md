@@ -29,7 +29,7 @@ For a **Mixture**, name each component in its own row, up to 6, with **+ Add com
 
 ### Streams
 
-**+ Add stream** (under Start) mixes up to 5 streams before the process. The Substance and Start cards then become one **Streams** card, with a row per stream, e.g. "Stream 2 · Nitrogen · 10 kg/h · 200 °C · 3 bara". Tap a row to edit that stream in a sheet: Single substance or Mixture, its amount (the same grouped unit list), temperature and pressure, plus **Remove this stream**. All streams take the same kind of amount: all quantities (a vessel) or all rates (a flow).
+The form opens with a **Streams** card holding one row, "Stream 1 · Nitrogen", with its amount, temperature and pressure underneath. Tap a row to edit that stream in a sheet: Single substance or Mixture, its amount (the same grouped unit list), temperature and pressure. **+ Add stream** mixes up to 5 streams before the process. With two or more, each row has an **✕** to remove that stream (the sheet also has **Remove this stream**). Removing stream 1 moves stream 2 into its place. All streams take the same kind of amount: all quantities (a vessel) or all rates (a flow).
 
 **Mixed at** is **Lowest stream pressure** (as at a real mixing point) or **Set a pressure**. The streams are mixed with no heat added or lost: the mixed temperature is the one at which the mix holds the same enthalpy as the streams together,
 
