@@ -41,6 +41,8 @@ Then the values, grouped:
 - **Conditions:** **Initial → final temperature** and **Initial → final phase** on one row each, and a **Melting point**, **Boiling point** or **Sublimation point** line for each transition crossed.
 - **Amount:** the same amount every way, whichever basis you entered: mass, moles, and the volume at inlet conditions where a density exists. On a stream they are flows.
 
+Above the values, a **Stream by phase** table gives the amount that is solid, liquid and gas, **In** beside **Out**, with a Total. When a duty stops part-way through boiling, the Out column shows how much has boiled. A mixture gets **Stream · every component** instead. **Share** switches between mol % and mass %, and **Amount** sets the unit.
+
 Every value with a unit has its own unit menu; changing one changes only that row.
 
 A grey note says the duty is the change in enthalpy at constant pressure, and that a sealed rigid vessel behaves differently. When the phase changes, a second note says the latent heat is included and shown separately. **Solved with:** names the heat-capacity correlations used, and the tabulated latent heats where they applied. **Methods used** at the foot opens a sheet where you can see, and for a single substance change, the heat-capacity method used for each phase; picking another one calculates again. See [Methods and Sources](Methods-and-Sources).
@@ -74,7 +76,7 @@ Cp_mean = (∫Cp dT)/(T₂ − T₁) — reported for checking a duty by hand, a
 
 ## Limitations
 
-A mixture that stays in one phase across the range is fine (see [Mixtures](#mixtures)), but one whose components melt or boil in it is refused: a mixture boils across a range rather than at a point, so its latent heat cannot be placed at a single boundary. A solid that decomposes rather than melting is refused by name — calcium carbonate calcines to CaO and CO2 rather than turning into a liquid, and the enthalpy of fusion listed against it does not describe anything that happens. Heat capacity correlations extrapolate silently outside their fitted range, so treat a duty far outside ordinary process conditions as indicative.
+A mixture that stays in one phase across the range is fine (see [Mixtures](#mixtures)), but one whose components melt or boil in it is refused: a mixture boils across a range rather than at a point, so its latent heat cannot be placed at a single boundary. A solid that decomposes rather than melting is refused by name — calcium carbonate calcines to CaO and CO2 rather than turning into a liquid, and the enthalpy of fusion listed against it does not describe anything that happens. For a liquid, gas or supercritical fluid the duty is the enthalpy difference from the equation of state, so it holds at high pressure: nitrogen from 20 to 200 °C at 200 bar matches the reference within 0.1 %. A solid is still heated on its heat-capacity correlation, which is extrapolated outside its fitted range. [Accuracy and limits](Accuracy-and-Limits) has the measured deviations.
 
 A handful of common plastics (HDPE, LDPE, polypropylene, PET, PVC) can be entered by name here too, heated over their solid range. None of them has a verified melt-phase model behind it, so a range reaching into or through the melt is refused rather than guessed — real resin properties also vary by grade, which the [Property](Property-Tab) tab's entry for each one says more about.
 
@@ -118,9 +120,11 @@ Three tiles follow: **Final temp.**, **Final phase**, and **Per kg**, the heat d
 - **Initial state** and **Final state**, each with Temperature, Pressure, Phase and Vapour fraction ("single phase" if there is only one), and the Liquid volume, Vapour volume and Liquid fill as a percentage of the vessel. Liquid fill turns amber at 99.5 % or more.
 - **Energy:** **Heat added** (or **Heat removed** when cooling), and the **Pressure rise** between the two states.
 
+A **Contents by phase** table gives the liquid and the vapour in the vessel at the **Start** and at the **End**, with a Total that stays the same, since the vessel is sealed. A mixture also gets **Contents · every component**.
+
 Every value with a unit has its own unit menu; changing one changes only that row.
 
-Amber warnings appear under the values. **LIQUID-FULL** fires when heating removes the vapour space that was there at the start; see [The Liquid-Full Warning](#the-liquid-full-warning). A final pressure above 1000 bara is flagged as far beyond ordinary equipment, with a reminder that the equation of state is being extrapolated. For a mixture, a warning says the liquid and vapour volume split uses bubble- and dew-point molar volumes that sit at different pressures (the temperature glide), so treat it as an approximation. An estimated or extrapolated density is called out too, because the mass in the vessel comes straight from it.
+Amber warnings appear under the values. **LIQUID-FULL** fires when heating removes the vapour space that was there at the start; see [The Liquid-Full Warning](#the-liquid-full-warning). A final pressure above 1000 bara is flagged as far beyond ordinary equipment, with a reminder that the equation of state is being extrapolated. For a mixture, a warning says the liquid and vapour volume split uses bubble- and dew-point molar volumes that sit at different pressures (the temperature glide), so treat it as an approximation. An estimated or extrapolated density is called out too, because the mass in the vessel comes straight from it. The Phase Equilibrium caveats appear here as well: below the melting point, liquid density from Peng-Robinson, and a missing interaction parameter.
 
 **Solved with:** names the equation of state that produced the states. **Methods used** at the foot opens a sheet showing it; for a single substance that has a reference equation, you can switch between **Reference equation (CoolProp)** and **Peng-Robinson cubic**, and the case calculates again. See [Methods and Sources](Methods-and-Sources).
 
@@ -146,4 +150,4 @@ When heating drives the vapour fraction to zero, the vessel is liquid-full. Past
 
 ### Limitations
 
-The vessel is rigid (no elastic expansion of the shell, which in reality relieves a little of the hydraulic pressure rise), perfectly sealed, and uniform in temperature. Vessel wall heat capacity is not included, so a given duty heats the contents faster than it would in reality. There is no relief device — this is the unrelieved case, which is exactly what you size relief against.
+The vessel is rigid (no elastic expansion of the shell, which in reality relieves a little of the hydraulic pressure rise), perfectly sealed, and uniform in temperature. Vessel wall heat capacity is not included, so a given duty heats the contents faster than it would in reality. There is no relief device — this is the unrelieved case, which is exactly what you size relief against. For a liquid-full mixture the pressure rise comes from Peng-Robinson and was about 20 % low against the reference for propane/butane; see [Accuracy and limits](Accuracy-and-Limits).

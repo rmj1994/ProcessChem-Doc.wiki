@@ -44,7 +44,8 @@ The rate is a power law: r = k · C_A^a · C_B^b, with an optional (1 − Q/K) f
 - **Headline:** the size for your conversion, or the conversion for your size. Under it is the comparison engineers draw on a Levenspiel plot: what a mixed-flow reactor would need for the same conversion as plug flow, or the other way round.
 - **Reactor:** space time τ = V/v₀ and space velocity 1/τ. For a catalyst, the weight time W/F_A0 instead. Also the Damköhler number (rate at the inlet × τ / C_A0) and, where it applies, the equilibrium conversion.
 - **Chart:** the conversion along the plug-flow reactor, or through the batch.
-- **Outlet:** each species' flow (or amount) and concentration.
+- **Feed and outlet:** a table of every component, **In** beside **Out**, with its share (mol % or mass %) and its flow or amount, and a Total. The mass total is the same in and out.
+- **Outlet:** each species' concentration.
 - **Rate:** at the inlet and at the outlet.
 - **Heat:** the heat the reaction releases (or absorbs) at this conversion. This is the heat to remove (or supply) to hold the temperature. Also ΔH of the reaction as written.
 
@@ -64,3 +65,5 @@ The opening example is ethane cracking to ethylene (Fogler): first order, k = 3.
 - **No pressure drop** along a packed bed.
 - **Non-ideal mixing:** no dispersion or residence-time distribution between plug and mixed flow. Two ideal reactors are the bounds.
 - **No rate data built in yet:** the kinetics are yours to enter.
+
+What was checked against published values, and how far off it was, is on [Accuracy and limits](Accuracy-and-Limits).

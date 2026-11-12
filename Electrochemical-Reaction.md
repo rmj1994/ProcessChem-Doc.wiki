@@ -139,3 +139,5 @@ That is not the whole picture, and the mode deliberately does not pretend it is:
 No kinetics. There is no overpotential model, no exchange current density, no Tafel slope — those depend on electrode material, surface and age, and are in no database anywhere. The voltages here are reversible ones, and a real cell always needs more. Everything between the two is yours to supply.
 
 It also assumes unit activity throughout: pure phases and ideal gases at the stated pressure, with no correction for concentration. For a concentrated brine or a molten-salt bath the real voltage differs by tens of millivolts, which matters for a precise energy balance and not for sizing a rectifier.
+
+What was checked against published values, and how far off it was, is on [Accuracy and limits](Accuracy-and-Limits).

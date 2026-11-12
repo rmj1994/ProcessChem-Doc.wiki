@@ -7,7 +7,7 @@ Every number ProcessChem shows can tell you where it came from: the ⓘ beside a
 
 ## Where the data come from
 - **CoolProp** reference equations of state, the most accurate available, for the 100-plus pure fluids CoolProp covers: water, the common gases, light hydrocarbons, refrigerants and more.
-- **Peng-Robinson** cubic equation of state for other fluids, and for mixtures, with fitted binary interaction parameters from ChemSep.
+- **Peng-Robinson** cubic equation of state for other fluids, and for mixtures, with fitted binary interaction parameters from ChemSep where they exist. A pair without one is mixed ideally, and the result says so.
 - **thermo / chemicals** (Caleb Bell's libraries) for property correlations fitted to measured data, drawn from DIPPR, Perry's and the literature.
 - **NASA CEA** thermodynamic data for 1,820 species, used where the other libraries have none.
 - **Tabulated data** for the cement clinker minerals (from Barin, *Thermochemical Data of Pure Substances*) and curated values for plastics.
@@ -57,12 +57,15 @@ Most results end with a **Methods used** row: "See or change how this was calcul
 
 | Calculation | What the sheet lists | What you can change |
 | --- | --- | --- |
-| [Phase Equilibrium](Phase-Equilibrium) | **Equation of state** | For a single substance with a CoolProp reference equation: **Reference equation (CoolProp)** (the default) or **Peng-Robinson cubic**. A mixture is always solved with Peng-Robinson and fitted interaction parameters. |
+| [Phase Equilibrium](Phase-Equilibrium) | **Equation of state** | For a single substance with a CoolProp reference equation: **Reference equation (CoolProp)** (the default) or **Peng-Robinson cubic**. A mixture has nothing to pick: a liquid that hydrogen bonds uses an activity-coefficient model (NRTL with fitted pair data, otherwise UNIFAC, marked **Estimated**), and other mixtures use Peng-Robinson with fitted interaction parameters where they exist and ideal mixing where they do not. |
 | [Chemical Equilibrium](Chemical-Equilibrium) | **Method** (Gibbs energy minimisation over the allowed species) and **Species data**, the source of each species' data | Nothing; what changes the answer is which species are allowed |
 | [Reaction](Reaction), [Electrochemical Reaction](Electrochemical-Reaction) | **Method** (ΔH, ΔG and K from each species' formation data at the reaction temperature) and **Thermochemical data**, one record per species | Nothing; each species has one record |
-| [Heater](Heater), [Heat Exchanger](Heat-Exchanger) | **Heat capacity** for each phase of each substance (on the Heat Exchanger, of the hot and the cold stream) | The heat-capacity correlation for that phase, where there is more than one. A mixture uses ideal mixing of each component's own correlations, with nothing to pick. |
+| [Heater](Heater), [Heat Exchanger](Heat-Exchanger) | **Heat capacity** for each phase of each substance (on the Heat Exchanger, of the hot and the cold stream) | The heat-capacity correlation for that phase, where there is more than one. A mixture uses ideal mixing of each component's own correlations, with nothing to pick. For a fluid, the duty itself is the enthalpy difference from the equation of state, so it holds at high pressure too; the heat capacity is shown for checking by hand. |
 | [Heater, sealed vessel](Heater#vessel-sealed) | **Equation of state** for the substance | **Reference equation (CoolProp)** or **Peng-Robinson cubic**, for a substance with a reference equation |
 
 The [Fluidized Bed](Fluidized-Bed) has no **Methods used** row, and on [Property](Property-Tab) each value's method is changed from its own ⓘ sheet instead.
 
 The reference equation is the most accurate where it exists; Peng-Robinson is the general cubic the app uses for everything else. Picking Peng-Robinson for a substance with a reference equation is a way to see how much the choice of model moves the answer. Like a method picked on Property, a pick here is not part of a saved set.
+
+## How accurate it is
+[Accuracy and limits](Accuracy-and-Limits) lists what each method was checked against and how far off it was.

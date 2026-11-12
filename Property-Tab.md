@@ -121,6 +121,8 @@ How a mixture is modelled depends on what is in it:
 
 Every mixture reports phase, density, specific heat, viscosity, and the bubble and dew points at your pressure; the gap between them is the temperature glide. Vapor pressure is not available, since a mixture has no single one.
 
+A **Composition** table lists every component with its share and its amount in 1 mol of the mixture. When the mixture is part gas and part liquid (or two liquids), **What each phase holds** gives each component's share and amount in each phase, and the line under it gives the split by moles and by mass. **Share** switches between mol % and mass %, and **Amount** sets the unit.
+
 A note under the results says which model was used and lists anything that weakens the result, such as a missing interaction parameter, a liquid-liquid split the model may have invented, or a temperature beyond where the data reaches.
 
 ## Saving your inputs

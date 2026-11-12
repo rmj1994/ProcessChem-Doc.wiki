@@ -19,6 +19,7 @@ Every page follows the same shape: **About** first, then the inputs, what comes 
 - [Getting around](Getting-Around) — the tabs, the inputs and results screens, and the buttons every screen shares
 - [Saving and opening](Saving-and-Opening) — what the ⋯ menu keeps, and how to save a case to a file that survives deleting the app
 - [Methods and data sources](Methods-and-Sources) — where each number comes from, and how to change the method behind it
+- [Accuracy and limits](Accuracy-and-Limits) — what the app is good at, what needs care and what it does not calculate, with measured deviations
 
 ## Thermo modes
 

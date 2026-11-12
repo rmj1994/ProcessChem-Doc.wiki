@@ -115,4 +115,4 @@ A set of compounds that cannot be balanced, or that can be balanced in more than
 
 ## Limitations
 
-One reaction at a time, with no kinetics and no reactor sizing. Gas volumes use the ideal molar volume RT/P, which is consistent with how the activities are modelled but approximate above about 10 bar. Heat capacity correlations extrapolate silently, so a compound entered in a phase it does not hold at your temperature is flagged rather than corrected.
+One reaction at a time, with no kinetics and no reactor sizing. Gas volumes use the ideal molar volume RT/P, which is consistent with how the activities are modelled but approximate above about 10 bar. A heat capacity correlation used outside its fitted range is flagged for the species concerned, and a compound entered in a phase it does not hold at your temperature is flagged rather than corrected. [Accuracy and limits](Accuracy-and-Limits) has the measured deviations.

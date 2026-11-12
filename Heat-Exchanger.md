@@ -52,6 +52,8 @@ A **Closest approach** tile gives the smallest temperature difference between th
 
 A **Temperature profiles** chart plots both streams' temperatures against the heat transferred. Counter-current, the heat is counted from the cold end (hot outlet beside cold inlet); co-current, from the inlet end (both inlets together). The note under it says which, and gives the closest approach read along the two lines, not just at the ends. A stream that changes phase shows as a flat step in its line.
 
+A **Hot stream by phase** and a **Cold stream by phase** table give the flow that is liquid and gas, **In** beside **Out**, with a Total; a mixture stream lists every component instead.
+
 Then the values, grouped:
 
 - **Duty:** the duty.
@@ -82,3 +84,5 @@ That check only looks at the four inlet and outlet temperatures, not the shape o
 ## What This Does Not Do Yet
 
 This is the energy balance only: how much heat moves, and what temperature each stream leaves at. It does not size the exchanger — no heat-transfer area, no overall heat-transfer coefficient, no LMTD, no tube count, no pressure drop, no fan or pump power, and no cost. Sizing needs a heat-transfer coefficient on top of the temperature profiles drawn here, a separate calculation from the one here.
+
+What was checked against published values, and how far off it was, is on [Accuracy and limits](Accuracy-and-Limits).
