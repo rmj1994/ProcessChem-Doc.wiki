@@ -34,10 +34,10 @@ The rate is a power law: r = k · C_A^a · C_B^b, with an optional (1 − Q/K) f
 | Card | What you give |
 | --- | --- |
 | Reactor | Plug flow, Mixed flow or Batch. **Find:** Size (give the target conversion) or Conversion (give the volume, the catalyst mass, or the batch time). |
-| Reaction | The reactants come from the feed below. Add the products; the equation balances itself. The key compound is a reactant: conversion is counted on it. |
-| Rate | k at this temperature, or Arrhenius A and Ea. The order in the key reactant and in the second reactant. One way or Reversible. Rate per volume or per kg of catalyst (flow reactors). |
-| Feed | Reaction in gas or liquid. For a liquid: the volumetric flow (or the batch volume) and each component's concentration. For a gas: each component's molar flow (or, for a batch, its amount and the vessel volume). |
+| Feed | Reaction in gas or liquid, then each feed component: tap it to give its name and how much. **Given as** offers, for a gas to a flow reactor, Molar flow, Mass flow, Volumetric flow (at the reactor's temperature and pressure) or Normal flow (at the Normal reference on the [Units](Units-Tab) tab); for a gas batch, Moles, Mass or Volume; for a liquid, Concentration, or a molar or mass amount. A liquid also needs its total volumetric flow, and a batch its volume. A component may be named by name or by formula. |
 | Conditions | Temperature and pressure, held constant through the reactor. |
+| Reaction | Written with the feed above: the reactants are the feed components. Add the products; the equation balances itself. The key compound is a reactant: conversion is counted on it, and the card says which. An amber line appears if the reaction names a reactant that is not in the feed. |
+| Rate | k at this temperature, or Arrhenius A and Ea. The order in the key reactant and in the second reactant. One way or Reversible. Rate per volume or per kg of catalyst (flow reactors). |
 
 ## What comes back
 
