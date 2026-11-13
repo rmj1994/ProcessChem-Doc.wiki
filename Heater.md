@@ -41,11 +41,11 @@ Then the values, grouped:
 - **Conditions:** **Initial → final temperature** and **Initial → final phase** on one row each, and a **Melting point**, **Boiling point** or **Sublimation point** line for each transition crossed.
 - **Amount:** the same amount every way, whichever basis you entered: mass, moles, and the volume at inlet conditions where a density exists. On a stream they are flows.
 
-Above the values, a **Stream by phase** table gives the amount that is solid, liquid and gas, **In** beside **Out**, with a Total. When a duty stops part-way through boiling, the Out column shows how much has boiled. A mixture gets **Stream · every component** instead. **Share** switches between mol % and mass %, and **Amount** sets the unit.
+Above the values, a **Stream by phase** table gives the amount that is solid, liquid and gas, **In** beside **Out**, with a Total. Under it, a line states the mass balance: in = out. When a duty stops part-way through boiling, the Out column shows how much has boiled. A mixture gets **Stream · every component** instead. **Share** switches between mol % and mass %, and **Amount** sets the unit.
 
 Every value with a unit has its own unit menu; changing one changes only that row.
 
-A grey note says the duty is the change in enthalpy at constant pressure, and that a sealed rigid vessel behaves differently. When the phase changes, a second note says the latent heat is included and shown separately. **Solved with:** names the heat-capacity correlations used, and the tabulated latent heats where they applied. **Methods used** at the foot opens a sheet where you can see, and for a single substance change, the heat-capacity method used for each phase; picking another one calculates again. See [Methods and Sources](Methods-and-Sources).
+A grey note says the duty is the change in enthalpy at constant pressure, and that a sealed rigid vessel behaves differently (set **Vessel** to **Sealed** for that). When the phase changes, a second note says the latent heat is included and shown separately. Amber warnings say when a number in the duty is an estimate: a heat of vaporisation from a corresponding-states correlation, a latent heat taken as the difference of two phase enthalpies because none is measured, a solid heat capacity from the Lastovka estimate, or a boiling point that could not be found at your pressure so the 1 atm value was used. **Solved with:** names the heat-capacity correlations used, and the tabulated latent heats where they applied. **Methods used** at the foot opens a sheet where you can see, and for a single substance change, the heat-capacity method used for each phase; picking another one calculates again. See [Methods and Sources](Methods-and-Sources).
 
 ## Duty Runs Out Mid-Transition
 If you specify a duty and it runs out part-way through melting or boiling, the temperature simply stops at the transition, because enthalpy jumps there. The result says so in amber, adds a line such as **Fraction vaporised at 100.0 °C** giving how much of the material changed phase, and warns that both phases are present at the end. The heating curve ends part-way along its flat step, at the duty you entered. That matters when you sized for one phase.
@@ -120,7 +120,7 @@ Three tiles follow: **Final temp.**, **Final phase**, and **Per kg**, the heat d
 - **Initial state** and **Final state**, each with Temperature, Pressure, Phase and Vapour fraction ("single phase" if there is only one), and the Liquid volume, Vapour volume and Liquid fill as a percentage of the vessel. Liquid fill turns amber at 99.5 % or more.
 - **Energy:** **Heat added** (or **Heat removed** when cooling), and the **Pressure rise** between the two states.
 
-A **Contents by phase** table gives the liquid and the vapour in the vessel at the **Start** and at the **End**, with a Total that stays the same, since the vessel is sealed. A mixture also gets **Contents · every component**.
+A **Contents by phase** table gives the liquid and the vapour in the vessel at the **Start** and at the **End**, with a Total that stays the same, since the vessel is sealed; a line under it states that balance. A mixture also gets **Contents · every component**.
 
 Every value with a unit has its own unit menu; changing one changes only that row.
 

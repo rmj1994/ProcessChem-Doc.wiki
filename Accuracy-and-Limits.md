@@ -12,7 +12,8 @@ ProcessChem is a calculator for engineering estimates, teaching and checking. It
 - **Solved with:** names the equation of state or correlation that produced the result.
 - **ⓘ** beside a value opens its source: the method, the library, the valid range and whether your temperature is inside it.
 - **Methods used** lets you switch method where there is a choice, to see how much the model moves the answer.
-- **Balance checks** run on every calculation: phase amounts must add back to the feed, and mixing must conserve energy. A failure shows as a warning instead of a silent wrong number.
+- **Method changes** are said in a note: Peng-Robinson taking over from a reference equation, a corrected phase split, an estimated latent heat or solid heat capacity, a boiling point taken at 1 atm.
+- **Balance checks** run on every calculation: phase amounts must add back to the feed, and mixing must conserve energy. A failure shows as a warning instead of a silent wrong number. Stream tables state the mass balance under them ("Mass balance: in = out = …").
 - **Errors** are given in words and in your units, with the reason and what to try.
 
 ## Good at
@@ -63,7 +64,7 @@ ProcessChem is a calculator for engineering estimates, teaching and checking. It
 ## Composition tables
 Results that involve more than one component or phase carry a table of what is where:
 
-- **Phase Equilibrium:** the whole stream, then one table per phase (gas, each liquid, solid), in and out, each with a Total.
+- **Phase Equilibrium:** the whole stream, then one table per phase (gas, each liquid, solid), in and out, each with a Total. With several streams, the mixed feed and each incoming stream to open.
 - **Property, for a mixture:** the composition for 1 mol, and what each phase holds when it is part gas and part liquid.
 - **Heater, Heat Exchanger, sealed vessel:** the amount in each phase in and out, and every component for a mixture.
 - **Reactor:** feed and outlet for every component.
@@ -71,4 +72,4 @@ Results that involve more than one component or phase carry a table of what is w
 Shares can be read in mol % or mass %, and amounts in any amount or flow unit. The Total rows are the check: what goes in comes out.
 
 ## Where the numbers come from
-The comparison is a script in the app's source (`tools/reliability_audit.py`); it writes one row per case with the reference, its source, the app's value and the deviation. The methods and data libraries are described in [Methods and data sources](Methods-and-Sources).
+The comparison is a script in the app's source (`tools/reliability_audit.py`); it writes one row per case with the reference, its source, the app's value and the deviation. A test run before each release fails if any case becomes worse than its recorded verdict. The methods and data libraries are described in [Methods and data sources](Methods-and-Sources).
