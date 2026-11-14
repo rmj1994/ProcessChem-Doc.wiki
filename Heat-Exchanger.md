@@ -86,3 +86,9 @@ That check only looks at the four inlet and outlet temperatures, not the shape o
 This is the energy balance only: how much heat moves, and what temperature each stream leaves at. It does not size the exchanger — no heat-transfer area, no overall heat-transfer coefficient, no LMTD, no tube count, no pressure drop, no fan or pump power, and no cost. Sizing needs a heat-transfer coefficient on top of the temperature profiles drawn here, a separate calculation from the one here.
 
 What was checked against published values, and how far off it was, is on [Accuracy and limits](Accuracy-and-Limits).
+
+
+## References
+- **Energy balance between the two streams (Q = ṅ·Δh on each side), and Δh = ∫Cp dT + Σ L_tr:** Smith, J. M.; Van Ness, H. C.; Abbott, M. M.; Swihart, M. T. *Introduction to Chemical Engineering Thermodynamics*, 8th ed.; McGraw-Hill: New York, 2018. Also Çengel, Y. A.; Boles, M. A. *Thermodynamics: An Engineering Approach*, McGraw-Hill.
+- **Counter-current and co-current arrangements, temperature profiles and closest approach:** Incropera, F. P.; DeWitt, D. P.; Bergman, T. L.; Lavine, A. S. *Fundamentals of Heat and Mass Transfer*, 7th ed.; Wiley: Hoboken, 2011.
+- **Heat capacities, latent heats, phase-change temperatures and equations of state for each stream:** the sources listed on the [Heater](Heater#references) page, since each stream is calculated the same way. These are CoolProp (Bell, I. H.; Wronski, J.; Quoilin, S.; Lemort, V. *Ind. Eng. Chem. Res.* 2014, 53, 2498-2508), the Peng-Robinson equation of state (Peng, D.-Y.; Robinson, D. B. *Ind. Eng. Chem. Fundam.* 1976, 15, 59-64), and the `chemicals` and `thermo` libraries by Caleb Bell, https://github.com/CalebBell/chemicals and https://github.com/CalebBell/thermo.

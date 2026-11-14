@@ -91,6 +91,8 @@ P_min = I·V_stack = |ΔG|·ξ̇ / η    the least electrical power
 
 **Why two voltages.** ΔG is the part of the reaction's energy that has to be delivered as electrical work: no cell can run below E_rev. ΔH is the whole energy change. The difference, TΔS, is heat. An electrolyser running between E_rev and E_tn takes that heat from its surroundings and cools. Above E_tn every extra volt becomes heat in the cell. Real electrolysers run above E_tn because of overpotentials and resistance, which this page does not model (see [What This Does Not Do](#what-this-does-not-do)).
 
+These are the standard relations of electrochemical thermodynamics and Faraday's law (Bard and Faulkner 2001). See [References](#references).
+
 ## Per Mole, Per Hour, Per kg
 
 The results give the same energy three ways, and they are easy to mix up.
@@ -141,3 +143,19 @@ No kinetics. There is no overpotential model, no exchange current density, no Ta
 It also assumes unit activity throughout: pure phases and ideal gases at the stated pressure, with no correction for concentration. For a concentrated brine or a molten-salt bath the real voltage differs by tens of millivolts, which matters for a precise energy balance and not for sizing a rectifier.
 
 What was checked against published values, and how far off it was, is on [Accuracy and limits](Accuracy-and-Limits).
+
+
+## References
+
+**Method**
+
+- **Reversible voltage from the Gibbs energy (E_rev = |ΔG|/zF), the reversible heat TΔS, and Faraday's law (I = zFξ̇/η):** Bard, A. J. and Faulkner, L. R., *Electrochemical Methods: Fundamentals and Applications*, 2nd ed., Wiley, 2001.
+- **Thermoneutral voltage (E_tn = |ΔH|/zF):** a first-law energy balance on the cell, using ΔG = ΔH − TΔS. Smith, J. M., Van Ness, H. C., Abbott, M. M. and Swihart, M. T., *Introduction to Chemical Engineering Thermodynamics*, 8th ed., McGraw-Hill, 2018, for the thermodynamics. Bard and Faulkner, as above, for the cell form.
+- **Faraday constant** (96,485.33212 C/mol, used here as 96,485): fixed exactly by the 2019 redefinition of the SI units, CODATA.
+- **Ohmic voltage drop of the bath** (gap ÷ conductivity × area, times the current): Ohm's law; the treatment of solution resistance is in Bard and Faulkner, as above.
+
+**Data**
+
+- **ΔH, ΔG and ΔS of the reaction:** the data of the [Reaction](Reaction#references) page. These are the CRC tables and NIST-JANAF (Chase, M. W., Jr., *NIST-JANAF Thermochemical Tables*, 4th ed., Journal of Physical and Chemical Reference Data, Monograph 9, 1998), with NASA Glenn polynomials (McBride, Zehe and Gordon 2002) where the CRC data lack a species.
+
+See also the combined list on [Methods and sources](Methods-and-Sources#references).

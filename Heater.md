@@ -151,3 +151,19 @@ When heating drives the vapour fraction to zero, the vessel is liquid-full. Past
 ### Limitations
 
 The vessel is rigid (no elastic expansion of the shell, which in reality relieves a little of the hydraulic pressure rise), perfectly sealed, and uniform in temperature. Vessel wall heat capacity is not included, so a given duty heats the contents faster than it would in reality. There is no relief device — this is the unrelieved case, which is exactly what you size relief against. For a liquid-full mixture the pressure rise comes from Peng-Robinson and was about 20 % low against the reference for propane/butane; see [Accuracy and limits](Accuracy-and-Limits).
+
+
+## References
+- **Duty as an enthalpy change, Q = n·Δh = n(∫Cp dT + Σ L_tr), and mean heat capacity:** Smith, J. M.; Van Ness, H. C.; Abbott, M. M.; Swihart, M. T. *Introduction to Chemical Engineering Thermodynamics*, 8th ed.; McGraw-Hill: New York, 2018. Also Çengel, Y. A.; Boles, M. A. *Thermodynamics: An Engineering Approach*, McGraw-Hill.
+- **Sealed vessel (Q = n·(U₂ − U₁), T,V_m flash, two-phase state from the vapour fraction x):** the same textbook thermodynamics, Smith, Van Ness, Abbott and Swihart as above. The equation of state and flash are the ones named below.
+- **Latent heat read at the transition temperature, and carrying it to another temperature along the heat-capacity curves (Kirchhoff); heat of sublimation from the slope of the sublimation-pressure curve (Clausius-Clapeyron):** Smith, Van Ness, Abbott and Swihart, as above. The ordering of data sources is described under [One enthalpy reference](Methods-and-Sources#one-enthalpy-reference).
+- **Reference equations of state (CoolProp):** Bell, I. H.; Wronski, J.; Quoilin, S.; Lemort, V. Pure and Pseudo-pure Fluid Thermophysical Property Evaluation and the Open-Source Thermophysical Property Library CoolProp. *Ind. Eng. Chem. Res.* 2014, 53, 2498-2508.
+- **Peng-Robinson cubic equation of state:** Peng, D.-Y.; Robinson, D. B. A New Two-Constant Equation of State. *Ind. Eng. Chem. Fundam.* 1976, 15, 59-64.
+- **Fitted interaction parameters for mixtures:** the ChemSep database (Kooijman, H. A.; Taylor, R.), as supplied with the `thermo` library, www.chemsep.org.
+- **Heat capacity, heat of fusion, enthalpy of vaporisation and melting point correlations, and the saturation (flash) calculations:** the `chemicals` and `thermo` libraries by Caleb Bell, https://github.com/CalebBell/chemicals and https://github.com/CalebBell/thermo. Poling, B. E.; Prausnitz, J. M.; O'Connell, J. P. *The Properties of Gases and Liquids*, 5th ed.; McGraw-Hill: New York, 2001, is the general reference for the correlations of this kind.
+- **Heat capacity of ice (water below 0 °C):** Feistel, R.; Wagner, W. A New Equation of State for H2O Ice Ih. *J. Phys. Chem. Ref. Data* 2006, 35, 1021-1047 (IAPWS-06).
+- **Heat capacity of solid carbon dioxide (dry ice):** Giauque, W. F.; Egan, C. J. *J. Chem. Phys.* 1937, 5, 45.
+- **Solid heat capacity estimate (Lastovka method), where no measured data exist:** Laštovka, V.; Fulem, M.; Becerra, M.; Shaw, J. M. A Similarity Variable for Estimating the Heat Capacity of Solid Organic Compounds: Part II. Application: Heat Capacity Calculation for Ill-Defined Organic Solids. *Fluid Phase Equilib.* 2008, 268, 134-141.
+- **Water-based salt solutions (Laliberté):** Laliberté, M. A Model for Calculating the Heat Capacity of Aqueous Solutions, with Updated Density and Viscosity Data. *J. Chem. Eng. Data* 2009, 54, 1725-1760.
+- **Heats of sublimation (NIST WebBook):** Linstrom, P. J.; Mallard, W. G., Eds. *NIST Chemistry WebBook*, NIST Standard Reference Database Number 69, https://doi.org/10.18434/T4D303.
+- The vessel's head volumes (π·D³/24, π·D³/12) and shell volume (π·D²·L/4) are plain geometry and need no source.

@@ -84,6 +84,8 @@ Hf,298 and S°₂₉₈ are the formation enthalpy and absolute entropy at 298.1
 
 The heat duty is the full energy balance: enthalpy of the products at the final temperature, less enthalpy of the feed at its own temperature (with a known initial condition, of the feed's equilibrium at that temperature and pressure). It therefore includes both the heat of reaction and the sensible heat.
 
+These are the standard relations of Gibbs energy minimisation (Smith and Missen 1982; Gordon and McBride 1994). The species data are NASA Glenn polynomials (McBride, Zehe and Gordon 2002) and the CRC, NIST-JANAF and Barin tables. See [References](#references).
+
 ## About The Initial Pressure
 
 It does not affect this result, and the field is not pretending otherwise. Feed enthalpy is pressure-independent for an ideal gas and for a condensed phase, so an isothermal-isobaric equilibrium depends only on the final pressure. It is still recorded, for completeness alongside the other conditions on the sheet.
@@ -107,3 +109,24 @@ Every condensed species is treated as a pure phase at unit activity. In a soluti
 ## Other Limitations
 
 Ionic species are excluded: the solver balances elements but not charge, so admitting an ion would let it create charge from nothing. There are no solution phases — no molten slag, no solid solutions — so a system that really forms a melt is modelled only approximately; this handles calcination well and clinkering roughly. There is no kinetics. A heat capacity correlation used outside its fitted range is flagged for each species present, so compositions much above 1700 °C should be treated as indicative. The gas is treated as ideal, and a note says so above 50 bar: ammonia synthesis at 450 °C comes out 5 % low at 100 atm and 13 % low at 300 atm. [Accuracy and limits](Accuracy-and-Limits) has the measured deviations.
+
+
+## References
+
+**Method**
+
+- **Gibbs energy minimisation, one balance per element, and the chemical potentials** (μᵢ = Gᵢ + RT ln(yᵢP) for a gas, unit activity for a pure solid or liquid): Smith, W. R. and Missen, R. W., *Chemical Reaction Equilibrium Analysis: Theory and Algorithms*, Wiley, 1982. Also Smith, J. M., Van Ness, H. C., Abbott, M. M. and Swihart, M. T., *Introduction to Chemical Engineering Thermodynamics*, 8th ed., McGraw-Hill, 2018.
+- **Energy balance and heat duty** (enthalpy of the products less enthalpy of the feed, with the heat capacity integrals carrying each species from 298.15 K to your temperature): Smith, Van Ness, Abbott and Swihart, as above.
+- **Screening of large species lists, and the adiabatic flame check** (methane in air, 2226 K): the approach of NASA's CEA program. Gordon, S. and McBride, B. J., *Computer Program for Calculation of Complex Chemical Equilibrium Compositions and Applications. I. Analysis*, NASA Reference Publication 1311, 1994. McBride, B. J. and Gordon, S., *Computer Program for Calculation of Complex Chemical Equilibrium Compositions and Applications. II. Users Manual and Program Description*, NASA Reference Publication 1311, 1996.
+
+**Species data**
+
+- **NASA polynomials** (the heat capacity, enthalpy and entropy forms used for the 1,820 NASA species): McBride, B. J., Zehe, M. J. and Gordon, S., *NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species*, NASA/TP-2002-211556, 2002. The file format is described in NASA RP-1311 Part II, Appendix A.
+- **Enthalpy of formation, absolute entropy and heat capacity from the CRC tables and the `chemicals` and `thermo` libraries:** *CRC Handbook of Chemistry and Physics*, CRC Press. The libraries draw on evaluated compilations such as NIST-JANAF (Chase, M. W., Jr., *NIST-JANAF Thermochemical Tables*, 4th ed., Journal of Physical and Chemical Reference Data, Monograph 9, 1998) and the Active Thermochemical Tables (ATcT, Argonne National Laboratory).
+- **Condensed phases such as the cement clinker minerals and magnetite:** Barin, I., *Thermochemical Data of Pure Substances*, 1997. Tetracalcium aluminoferrite: Hanein, T., Glasser, F. P. and Bannerman, M. N., "Thermodynamic data for cement clinkering", *Cement and Concrete Research* 132, 2020.
+
+**Comparison data**
+
+- **Ammonia at equilibrium** (450 °C, 10, 100 and 300 atm, the 5 % and 13 % deviations): Larson, A. T. and Dodge, R. L., measurements published in the *Journal of the American Chemical Society*, 1923 and 1924.
+
+See also the combined list on [Methods and sources](Methods-and-Sources#references).

@@ -105,6 +105,8 @@ ln K = −ΔG°_rxn / (RT)      equilibrium constant
 
 νᵢ is positive for a product, negative for a reactant, and the reported heat duty is this same sum applied to the whole outlet and feed: enthalpy of the outlet less enthalpy of the feed. With the feed entering at the reaction temperature the duty is the heat of reaction alone; give it its own temperature and the duty includes the sensible heat as well.
 
+These are the standard relations of chemical thermodynamics (Smith, Van Ness, Abbott and Swihart; Smith and Missen 1982). See [References](#references).
+
 ## About The Equilibrium Constant
 
 K depends on temperature alone. Pressure shifts where a real equilibrium settles, but it does not change K, and the value shown will not move when you change the pressure. Pressure does set the gas volumes.
@@ -116,3 +118,24 @@ A set of compounds that cannot be balanced, or that can be balanced in more than
 ## Limitations
 
 One reaction at a time, with no kinetics and no reactor sizing. Gas volumes use the ideal molar volume RT/P, which is consistent with how the activities are modelled but approximate above about 10 bar. A heat capacity correlation used outside its fitted range is flagged for the species concerned, and a compound entered in a phase it does not hold at your temperature is flagged rather than corrected. [Accuracy and limits](Accuracy-and-Limits) has the measured deviations.
+
+
+## References
+
+**Method**
+
+- **Balancing by the null space of the element matrix, independent reactions, extent of reaction:** Smith, W. R. and Missen, R. W., *Chemical Reaction Equilibrium Analysis: Theory and Algorithms*, Wiley, 1982.
+- **Heat of reaction as the sum of νᵢhᵢ, ΔG° and the equilibrium constant (ln K = −ΔG°/RT), the enthalpy of the end states with the heat capacity integrals (Kirchhoff's law), the ideal molar volume RT/P:** Smith, J. M., Van Ness, H. C., Abbott, M. M. and Swihart, M. T., *Introduction to Chemical Engineering Thermodynamics*, 8th ed., McGraw-Hill, 2018.
+- **Conversion, limiting reactant and excess reactant:** Levenspiel, O., *Chemical Reaction Engineering*, 3rd ed., Wiley, 1999.
+
+**Data**
+
+- **Enthalpy of formation, absolute entropy and heat capacity:** *CRC Handbook of Chemistry and Physics*, CRC Press, through the `chemicals` and `thermo` libraries, which draw on NIST-JANAF (Chase, M. W., Jr., *NIST-JANAF Thermochemical Tables*, 4th ed., Journal of Physical and Chemical Reference Data, Monograph 9, 1998) and the Active Thermochemical Tables (ATcT, Argonne National Laboratory).
+- **Species the CRC data lack, in NASA polynomial form:** McBride, B. J., Zehe, M. J. and Gordon, S., *NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species*, NASA/TP-2002-211556, 2002.
+- **Cement clinker minerals:** Barin, I., *Thermochemical Data of Pure Substances*, 1997.
+
+**Comparison data**
+
+- The equilibrium constants of steam reforming, water-gas shift and ammonia synthesis are checked against NIST-JANAF Gibbs energies of formation. The heat of methane combustion is checked against the NIST value. See [Accuracy and limits](Accuracy-and-Limits#references).
+
+See also the combined list on [Methods and sources](Methods-and-Sources#references).

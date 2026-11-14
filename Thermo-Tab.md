@@ -50,3 +50,13 @@ Wherever a mode asks for a chemical, it takes what the Property tab takes: a nam
 
 ## Saving your inputs
 The **⋯** menu in the header acts on the mode you are in, not on the whole tab. **Save…** stores that mode's inputs under a name of up to 40 characters, up to 25 sets per mode, either **In the app** or in **Files / iCloud** as a file; saving under an existing name replaces it. The mode's sets saved in the app are listed under **Recent** at the top of the menu, and **Open a saved set…** lists them all, with the cases saved on the other tabs below. **Reset to defaults** returns only that mode to its original inputs, so resetting Reaction leaves Phase Equilibrium as you left it, and it leaves your saved sets untouched. A file holds one mode's inputs and opens in that mode from anywhere in the app. On the **Choose a mode** screen there is no mode to save, so **Save…** asks you to choose a calculation first; **Open a saved set…** lists the saved cases and takes you to the mode of the one you open; and **Reset to defaults** resets every mode. See [Saving and opening](Saving-and-Opening).
+
+
+## References
+This page describes the tab, not the equations. Each mode's page lists the sources for its own methods: [Phase Equilibrium](Phase-Equilibrium#references), [Chemical Equilibrium](Chemical-Equilibrium), [Reaction](Reaction) and [Electrochemical Reaction](Electrochemical-Reaction). What the tab itself names is listed here.
+- **Phase changes, heat and work (first law, isentropic and isenthalpic paths):** Smith, J. M.; Van Ness, H. C.; Abbott, M. M.; Swihart, M. T. *Introduction to Chemical Engineering Thermodynamics*, 8th ed.; McGraw-Hill: New York, 2018.
+- **Chemical equilibrium by minimising the total Gibbs energy, and ΔH, ΔG and K of a reaction:** Smith, Van Ness, Abbott and Swihart, as above.
+- **Cell voltage and electrical energy of an electrolysis (ΔG = −n·F·E):** Bard, A. J.; Faulkner, L. R. *Electrochemical Methods: Fundamentals and Applications*, 2nd ed.; Wiley: New York, 2001.
+- **Reference equations of state (CoolProp):** Bell, I. H.; Wronski, J.; Quoilin, S.; Lemort, V. Pure and Pseudo-pure Fluid Thermophysical Property Evaluation and the Open-Source Thermophysical Property Library CoolProp. *Ind. Eng. Chem. Res.* 2014, 53, 2498-2508.
+- **Peng-Robinson cubic equation of state:** Peng, D.-Y.; Robinson, D. B. A New Two-Constant Equation of State. *Ind. Eng. Chem. Fundam.* 1976, 15, 59-64.
+- **Chemical names, identifiers and property data behind every mode:** the `chemicals` and `thermo` libraries by Caleb Bell, https://github.com/CalebBell/chemicals and https://github.com/CalebBell/thermo.

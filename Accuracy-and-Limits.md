@@ -73,3 +73,20 @@ Shares can be read in mol % or mass %, and amounts in any amount or flow unit. T
 
 ## Where the numbers come from
 The comparison is a script in the app's source (`tools/reliability_audit.py`); it writes one row per case with the reference, its source, the app's value and the deviation. A test run before each release fails if any case becomes worse than its recorded verdict. The methods and data libraries are described in [Methods and data sources](Methods-and-Sources).
+
+
+## References
+
+The comparison values in the tables above come from the sources named in `tools/reliability_audit.py`. Each case in the script's report names its own source.
+
+- **Steam and water:** the IAPWS-IF97 steam tables (Wagner et al., *Journal of Engineering for Gas Turbines and Power* 122, 2000). The app itself answers with IAPWS-95 (Wagner and Pruss, *Journal of Physical and Chemical Reference Data* 31, 2002). Ice Ih: IAPWS-06 (Feistel and Wagner, *Journal of Physical and Chemical Reference Data* 35, 2006). The sublimation pressure of ice: the IAPWS equation (Wagner et al., 2011).
+- **Pure fluids and light mixtures with a reference equation:** the Helmholtz equations in CoolProp (Bell et al., *Industrial & Engineering Chemistry Research* 53, 2014), including Span and Wagner for carbon dioxide and GERG-2008 type mixing for light gas mixtures.
+- **Boiling points, liquid densities, heats of vaporisation, sublimation points and heats:** the *CRC Handbook of Chemistry and Physics* and the NIST Chemistry WebBook.
+- **Salt solutions:** the CRC Handbook, "Concentrative properties of aqueous solutions", for densities and the boiling point of brine. Perry's Chemical Engineers' Handbook for the heat capacity of brine and for the enthalpy-concentration chart of sulfuric acid in water.
+- **Vapour-liquid equilibrium:** Perry's Chemical Engineers' Handbook, table 13-1, for methanol and water. McCabe, Smith and Harriott for benzene and toluene. The azeotrope table in the CRC Handbook (Horsley). The IUPAC-NIST Solubility Data Series for water with a hydrocarbon in two liquid phases.
+- **Reaction equilibrium constants and heats:** NIST-JANAF Gibbs energies of formation (Chase, *NIST-JANAF Thermochemical Tables*, 4th ed., 1998) for steam reforming, water-gas shift and ammonia synthesis. The NIST lower heating value for methane combustion. The measured decomposition temperature of limestone, 895 °C.
+- **Ammonia at equilibrium at 450 °C, 10, 100 and 300 atm:** Larson and Dodge (1923, 1924), measured.
+- **Fluidized bed:** Kunii and Levenspiel, *Fluidization Engineering*, 2nd ed., Example 3.1, for the minimum fluidization velocity. The Wen and Yu and Haider and Levenspiel correlations and Stokes' law are checked by hand calculation, written out in the script.
+- **Dry ice:** Giauque and Egan, *Journal of Chemical Physics* 5, 45 (1937), for the heat capacity.
+
+See also the combined list on [Methods and sources](Methods-and-Sources#references).

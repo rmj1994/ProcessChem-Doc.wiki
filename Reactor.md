@@ -29,6 +29,8 @@ The rate is a power law: r = k · C_A^a · C_B^b, with an optional (1 − Q/K) f
 
 **Reversible.** Choose Reversible and the rate carries (1 − Q/K), where Q is the reaction quotient of the gas mixture and K comes from the species' Gibbs energies at the reactor temperature. The conversion then stops at equilibrium. Even with One way, the equilibrium conversion of a gas-phase reaction is reported, with a warning if the answer passes it.
 
+These are the textbook design equations for the ideal reactors (Levenspiel 1999; Fogler). See [References](#references).
+
 ## Inputs
 
 | Card | What you give |
@@ -67,3 +69,18 @@ The opening example is ethane cracking to ethylene (Fogler): first order, k = 3.
 - **No rate data built in yet:** the kinetics are yours to enter.
 
 What was checked against published values, and how far off it was, is on [Accuracy and limits](Accuracy-and-Limits).
+
+
+## References
+
+**Design equations and kinetics**
+
+- **Plug-flow, mixed-flow and batch design equations, space time and space velocity, the Levenspiel plot comparison, the volume change of a gas (ε), the power-law rate and the Arrhenius form:** Levenspiel, O., *Chemical Reaction Engineering*, 3rd ed., Wiley, 1999.
+- **The same design equations for catalyst mass (W/F_A0), the reversible rate with the (1 − Q/K) factor and the Damköhler number:** Fogler, H. S., *Elements of Chemical Reaction Engineering*, Prentice Hall.
+- **The default example** (ethane cracking to ethylene, first order, k = 3.07 1/s at 1100 K, pure ethane at 6 atm, and the closed form k·τ₀ = (1 + ε) ln 1/(1 − X) − ε·X): Fogler, as above.
+
+**Thermodynamics**
+
+- **K from the species' Gibbs energies, the equilibrium conversion, the heat of reaction and the ideal-gas concentrations C = yP/RT:** Smith, J. M., Van Ness, H. C., Abbott, M. M. and Swihart, M. T., *Introduction to Chemical Engineering Thermodynamics*, 8th ed., McGraw-Hill, 2018. The species data are those named on the [Reaction](Reaction#references) page.
+
+See also the combined list on [Methods and sources](Methods-and-Sources#references).
