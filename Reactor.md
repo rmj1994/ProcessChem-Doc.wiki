@@ -27,7 +27,7 @@ The rate is a power law: r = k · C_A^a · C_B^b, with an optional (1 − Q/K) f
 
 **Gas or liquid.** A gas's concentrations come from the ideal-gas law at the reactor's temperature and pressure: C_i = y_i · P / RT. So when moles appear or disappear the volume changes with them, which is Levenspiel's ε, without having to enter it. A liquid keeps the feed's volumetric flow, or the batch's volume.
 
-**Reversible.** Choose Reversible and the rate carries (1 − Q/K), where Q is the reaction quotient of the gas mixture and K comes from the species' Gibbs energies at the reactor temperature. The conversion then stops at equilibrium. Even with One way, the equilibrium conversion of a gas-phase reaction is reported, with a warning if the answer passes it.
+**Reversible.** Choose Reversible and the rate carries (1 − Q/K), where Q is the reaction quotient and K comes from the species' Gibbs energies at the reactor temperature. For a gas, Q is built from partial pressures in bar; an inert in the feed lowers them. For a liquid, Q is built from mole fractions among everything fed, the liquid taken as an ideal solution; a solvent counts only if you list it as a feed component. The conversion then stops at equilibrium. Even with One way, the equilibrium conversion of a gas-phase reaction is reported, with a warning if the answer passes it.
 
 These are the textbook design equations for the ideal reactors (Levenspiel 1999; Fogler). See [References](#references).
 
@@ -36,7 +36,7 @@ These are the textbook design equations for the ideal reactors (Levenspiel 1999;
 | Card | What you give |
 | --- | --- |
 | Reactor | Plug flow, Mixed flow or Batch. **Find:** Size (give the target conversion) or Conversion (give the volume, the catalyst mass, or the batch time). |
-| Feed | Reaction in gas or liquid, then each feed component: tap it to give its name and how much. **Given as** offers, for a gas to a flow reactor, Molar flow, Mass flow, Volumetric flow (at the reactor's temperature and pressure) or Normal flow (at the Normal reference on the [Units](Units-Tab) tab); for a gas batch, Moles, Mass or Volume; for a liquid, Concentration, or a molar or mass amount. A liquid also needs its total volumetric flow, and a batch its volume. A component may be named by name or by formula. |
+| Feed | Reaction in gas or liquid, then each feed component: tap it to give its name and how much. **Given as** offers, for a gas to a flow reactor, Molar flow, Mass flow, Volumetric flow (at the reactor's temperature and pressure) or Normal flow (at the Normal reference on the [Units](Units-Tab) tab); for a gas batch, Moles, Mass or Volume; for a liquid, Concentration, or a molar or mass amount. A liquid also needs its total volumetric flow, and a batch its volume. A component may be named by name or by formula. A component that is not in the reaction is an inert: it does not react, but it dilutes the others and is listed in the feed and outlet table. |
 | Conditions | Temperature and pressure, held constant through the reactor. |
 | Reaction | Written with the feed above: the reactants are the feed components. Add the products; the equation balances itself. The key compound is a reactant: conversion is counted on it, and the card says which. An amber line appears if the reaction names a reactant that is not in the feed. |
 | Rate | k at this temperature, or Arrhenius A and Ea. The order in the key reactant and in the second reactant. One way or Reversible. Rate per volume or per kg of catalyst (flow reactors). |
