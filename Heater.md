@@ -39,7 +39,7 @@ Then the values, grouped:
 
 - **Duty:** Heat duty (a stream) or Heat required (a batch). When the range crosses a phase change it is split into *of which sensible* and *of which latent*. **Mean heat capacity (sensible)** is shown for checking a duty by hand.
 - **Conditions:** **Initial → final temperature** and **Initial → final phase** on one row each, and a **Melting point**, **Boiling point** or **Sublimation point** line for each transition crossed.
-- **Amount:** the same amount every way, whichever basis you entered: mass, moles, and the volume at inlet conditions where a density exists. On a stream they are flows.
+- **Amount:** the same amount every way, whichever basis you entered. On a stream the rows are **Molar flow**, **Mass flow** and **Volume flow at inlet conditions**; on a batch they are **Moles**, **Mass** and **Volume at inlet conditions**. The volume row appears where a density exists.
 
 Above the values, a **Stream by phase** table gives the amount that is solid, liquid and gas, **In** beside **Out**, with a Total. Under it, a line states the mass balance: in = out. When a duty stops part-way through boiling, the Out column shows how much has boiled. A mixture gets **Stream · every component** instead. **Share** switches between mol % and mass %, and **Amount** sets the unit.
 

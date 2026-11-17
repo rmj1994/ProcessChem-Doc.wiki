@@ -12,7 +12,7 @@ ProcessChem is a calculator for engineering estimates, teaching and checking. It
 - **Solved with:** names the equation of state or correlation that produced the result.
 - **ⓘ** beside a value opens its source: the method, its source, the valid range and whether your temperature is inside it.
 - **Methods used** lets you switch method where there is a choice, to see how much the model moves the answer.
-- **Method changes** are said in a note: Peng-Robinson taking over from a reference equation, a corrected phase split, an estimated latent heat or solid heat capacity, a boiling point taken at 1 atm.
+- **Method changes** are said in a note: Peng-Robinson taking over from a reference equation, a corrected phase split, an estimated latent heat or solid heat capacity, a solid heat capacity scaled to one measured value, a boiling point taken at 1 atm.
 - **Balance checks** run on every calculation: phase amounts must add back to the feed, and mixing must conserve energy. A failure shows as a warning instead of a silent wrong number. Stream tables state the mass balance under them ("Mass balance: in = out = …").
 - **Errors** are given in words and in your units, with the reason and what to try.
 
@@ -27,7 +27,7 @@ ProcessChem is a calculator for engineering estimates, teaching and checking. It
 | Liquid density and other properties on the Property tab | Handbook values | 0.1 to 0.2 % for common liquids |
 | Salt, acid and base solutions: density and heat capacity | Handbook tables | Under 0.5 % (NaCl and HCl up to 20 mass %) |
 | Reaction heat, ΔG and equilibrium constant | Textbook values | K within 0.2 to 12 % (limestone calcination, steam reforming, ammonia synthesis) |
-| Gas–solid equilibrium compositions at low to moderate pressure | Measured compositions | Ammonia at 450 °C and 10 atm: 2.08 mol % (measured 2.04) |
+| Gas–solid equilibrium compositions at low to moderate pressure | Measured compositions | Ammonia at 450 °C and 10 atm: 2.08 mol % (measured 2.04). At 100 and 300 atm, with Peng-Robinson: 16.13 % and 34.35 % (measured 16.36 and 35.5) |
 | Solids that sublime (dry ice, iodine, ice) | Measured sublimation points and heats | Sublimation point within 2 °C; heat within 2.5 % |
 | Fluidized bed: minimum fluidization and terminal velocity | Kunii & Levenspiel worked examples | Under 0.5 % |
 | Mass and energy balances | Must close exactly | Closed to 1 part in a million or better |
@@ -42,7 +42,9 @@ ProcessChem is a calculator for engineering estimates, teaching and checking. It
 | **Natural-gas throttling** | Mixture is on Peng-Robinson | Outlet 1.5 to 3 °C colder than the reference |
 | **Liquid-full vessel, mixture** | Liquid compressibility from Peng-Robinson | Pressure rise about 20 % low (propane/butane). A single substance with a reference equation is exact. |
 | **Polar mixtures without fitted pair data** | UNIFAC estimates the interactions from chemical groups; marked **Estimated** | An estimate: good for a first look, not for column design. With fitted pair data (NRTL) the tested azeotropes are within 0.02 mole fraction and 1 °C. |
-| **Chemical equilibrium above about 50 bar** | The gas is treated as ideal | Ammonia synthesis: 5 % low at 100 atm, 13 % low at 300 atm |
+| **Chemical equilibrium above about 50 bar** | The default gas model is ideal. Choose Peng-Robinson for the gas. | Ammonia synthesis at 450 °C (measured 16.36 mol % at 100 atm, 35.5 % at 300 atm): ideal gas 15.49 % and 30.98 %, Peng-Robinson 16.13 % and 34.35 % |
+| **Chemical equilibrium with a reaction in a liquid** | With Pure phases a liquid reaction cannot stop. Choose Ideal solution or NRTL / UNIFAC. | Ethanol with acetic acid, 1:1 at 60 °C (measured about two thirds converted): Pure phases 100 %, Ideal solution 77.7 %, UNIFAC 63.8 % |
+| **Chemical equilibrium, species from different data sources** | A solid or liquid and its vapour from two books move the vapour pressure by about 30 % per kJ/mol at 200 °C | The condensing temperature is less certain. A note and **Mixed data sources** say so. |
 | **Reaction and equilibrium far outside a heat-capacity correlation's range** | The correlation is extrapolated; the app flags each species | Indicative only, typically above 1700 °C |
 | **Supercritical mixtures and estimated critical constants** | Phase labels near the critical region are a convention | The numbers hold; the label "gas" or "liquid" may not mean much |
 
@@ -56,7 +58,7 @@ ProcessChem is a calculator for engineering estimates, teaching and checking. It
 | **Polar mixtures on Peng-Robinson** (a fixed-volume calculation on water with an alcohol, for example) | Carries a **Not reliable** warning. Azeotropes are misplaced by 5 to 10 °C. |
 | **Acetic acid and other acids that pair up in the vapour** | Heat of vaporisation is 60 % high and the boiling point 4 °C low on Phase Equilibrium. The Property tab's measured values are fine. |
 | **Azeotropes that boil higher than both components** (acetone/chloroform) | Not found by either model. |
-| **Solid solutions, melts and slags, ions in water** in Chemical Equilibrium | Each solid is a pure phase; ionic species are left out. |
+| **Salt melts, slags, solid solutions and aqueous electrolytes** in Chemical Equilibrium, and **splitting into two liquids** | Each solid is a pure phase; ionic species are left out. Only one liquid phase is modelled, so a liquid-liquid split is not searched for. |
 | **Reaction rates** beyond the ideal reactors of the Reactor case | Equilibrium and Reaction give where a reaction ends, not how fast. |
 | **Heat exchanger sizing** | Duty, outlet temperatures and approach only: no area, no heat-transfer coefficient. |
 | **Relief sizing and design pressure** | The sealed vessel gives the unrelieved pressure as an indication. |
@@ -86,6 +88,7 @@ The comparison values in the tables above come from the sources listed here. Eac
 - **Vapour-liquid equilibrium:** Perry's Chemical Engineers' Handbook, table 13-1, for methanol and water. McCabe, Smith and Harriott for benzene and toluene. The azeotrope table in the CRC Handbook (Horsley). The IUPAC-NIST Solubility Data Series for water with a hydrocarbon in two liquid phases.
 - **Reaction equilibrium constants and heats:** NIST-JANAF Gibbs energies of formation (Chase, *NIST-JANAF Thermochemical Tables*, 4th ed., 1998) for steam reforming, water-gas shift and ammonia synthesis. The NIST lower heating value for methane combustion. The measured decomposition temperature of limestone, 895 °C.
 - **Ammonia at equilibrium at 450 °C, 10, 100 and 300 atm:** Larson and Dodge (1923, 1924), measured.
+- **Esterification of ethanol with acetic acid:** Berthelot and Péan de Saint-Gilles (1862), measured.
 - **Fluidized bed:** Kunii and Levenspiel, *Fluidization Engineering*, 2nd ed., Example 3.1, for the minimum fluidization velocity. The Wen and Yu and Haider and Levenspiel correlations and Stokes' law are checked by hand calculation.
 - **Dry ice:** Giauque and Egan, *Journal of Chemical Physics* 5, 45 (1937), for the heat capacity.
 

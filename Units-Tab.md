@@ -64,7 +64,7 @@ The **Normal reference** card, at the foot of the tab, sets the temperature and 
 
 Tap the card to open it and type the **Temperature** (°C) and **Pressure** (bara). The value is committed when you leave the field, not on every keystroke, so a half-typed number never becomes the live reference. A pressure at or below zero, or a temperature at or below absolute zero, is refused with a message and the old reference stays in force.
 
-NL/min, NL/h, Nm³/h, Nm³/min, Nm³/d, Nft³/h and Nft³/min are all measured at your reference. **Sm³/h**, **SCFM** and **MMSCFD** are the exception: they keep their own standards (Sm³ is ISO 13443 at 15 °C and 101.325 kPa; SCFM and MMSCFD, million standard cubic feet per day, are at 60 °F and 14.696 psia) because that is what those names mean on an instrument or a pipeline. Selecting one puts a second reference state in play next to yours, and the conversion between the two is applied for you.
+A normal volume is the ideal-gas volume R·T/P at your reference, for every gas. NL/min, NL/h, Nm³/h, Nm³/min, Nm³/d, Nft³/h and Nft³/min are all measured at your reference. **Sm³/h**, **SCFM** and **MMSCFD** are the exception: they keep their own standards (Sm³ is ISO 13443 at 15 °C and 101.325 kPa; SCFM and MMSCFD, million standard cubic feet per day, are at 60 °F and 14.696 psia) because that is what those names mean on an instrument or a pipeline. Selecting one puts a second reference state in play next to yours, and the conversion between the two is applied for you.
 
 Every place a normal flow can be entered (Phase Equilibrium, Reaction, Heater, Heat Exchanger, Fluidized Bed) uses this one reference, and each says which reference is in force.
 

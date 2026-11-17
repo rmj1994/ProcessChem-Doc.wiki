@@ -9,7 +9,7 @@ Every number ProcessChem shows can tell you where it came from: the ⓘ beside a
 - **CoolProp** reference equations of state, the most accurate available, for the 100-plus pure fluids CoolProp covers: water, the common gases, light hydrocarbons, refrigerants and more.
 - **Peng-Robinson** cubic equation of state for other fluids, and for mixtures, with fitted binary interaction parameters from ChemSep where they exist. A pair without one is mixed ideally, and the result says so.
 - **Property correlations fitted to measured data**, drawn from DIPPR, Perry's and the literature.
-- **NASA CEA** thermodynamic data for 1,820 species, used where the other sources have none.
+- **NASA CEA** thermodynamic data for 1,820 species, used where the other sources have none. The records are collected from many studies, and the app quotes the study, for example "NASA CEA (Gurvich 1996)". A record that starts above 25 °C (a liquid above its melting point, a high-temperature solid form) includes all the heat below its start. Past the end of its range a record continues with its last heat capacity. Where a substance's vapour exists only in NASA CEA, the app takes all its phases from that one study when the study covers them all. Metal halides whose vapour is mostly a dimer are an example.
 - **Tabulated data** for the cement clinker minerals (from Barin, *Thermochemical Data of Pure Substances*) and curated values for plastics.
 - **Laliberté** electrolyte-solution model for aqueous solutions such as sodium chloride in water.
 - **Exposure limits**: Norway's legal limit values from *forskrift om tiltaks- og grenseverdier*, vedlegg 1 (Lovdata, NLOD 2.0), and Ontario's from O. Reg. 833; see [Health and safety data](Property-Tab#health-and-safety-data).
@@ -52,13 +52,16 @@ The sublimation-pressure curve follows the same rule. Where no measured curve ex
 
 Reaction, Electrochemical Reaction and Chemical Equilibrium already work this way: each species' enthalpy is its enthalpy of formation in the phase picked, plus its heat capacity.
 
+## Melting points
+The app corrects some melting points in the databases. Sulfur, for example, now melts at 115.21 °C (CRC). Mixtures use the corrected values too.
+
 ## Methods used
 Most results end with a **Methods used** row: "See or change how this was calculated". Tap it to open a sheet listing what the result was calculated with. Where there is another method to pick, its choices sit under it as chips; tap one and the result is calculated again with it. Where there is nothing to pick, the sheet only says what was used.
 
 | Calculation | What the sheet lists | What you can change |
 | --- | --- | --- |
 | [Phase Equilibrium](Phase-Equilibrium) | **Equation of state** | For a single substance with a CoolProp reference equation: **Reference equation (CoolProp)** (the default) or **Peng-Robinson cubic**. A mixture has nothing to pick: a liquid that hydrogen bonds uses an activity-coefficient model (NRTL with fitted pair data, otherwise UNIFAC, marked **Estimated**), and other mixtures use Peng-Robinson with fitted interaction parameters where they exist and ideal mixing where they do not. |
-| [Chemical Equilibrium](Chemical-Equilibrium) | **Method** (Gibbs energy minimisation over the allowed species) and **Species data**, the source of each species' data | Nothing; what changes the answer is which species are allowed |
+| [Chemical Equilibrium](Chemical-Equilibrium) | **Method** (Gibbs energy minimisation over the allowed species), the model for each phase (**Gas model**, **Liquid model**, **Solid model**) and **Species data**, the source of each species' data. When a solid or liquid and its own vapour come from different data sources, it adds **Mixed data sources**, and the result shows a note. | The gas and liquid models, under Conditions (**Gas**: Ideal gas or Peng-Robinson. **Liquids**: Pure phases, Ideal solution or NRTL / UNIFAC). What else changes the answer is which species are allowed. |
 | [Reaction](Reaction), [Electrochemical Reaction](Electrochemical-Reaction) | **Method** (ΔH, ΔG and K from each species' formation data at the reaction temperature) and **Thermochemical data**, one record per species | Nothing; each species has one record |
 | [Heater](Heater), [Heat Exchanger](Heat-Exchanger) | **Heat capacity** for each phase of each substance (on the Heat Exchanger, of the hot and the cold stream) | The heat-capacity correlation for that phase, where there is more than one. A mixture uses ideal mixing of each component's own correlations, with nothing to pick. For a fluid, the duty itself is the enthalpy difference from the equation of state, so it holds at high pressure too; the heat capacity is shown for checking by hand. |
 | [Heater, sealed vessel](Heater#vessel-sealed) | **Equation of state** for the substance | **Reference equation (CoolProp)** or **Peng-Robinson cubic**, for a substance with a reference equation |
@@ -104,7 +107,7 @@ One list of the books, papers and data sources the app relies on, grouped by sub
 - Giauque, W. F. and Egan, C. J., *Journal of Chemical Physics* 5, 45 (1937). Measured heat capacity of dry ice.
 - Gordon, S. and McBride, B. J., *Computer Program for Calculation of Complex Chemical Equilibrium Compositions and Applications. I. Analysis*, NASA Reference Publication 1311, 1994.
 - Hanein, T., Glasser, F. P. and Bannerman, M. N., "Thermodynamic data for cement clinkering", *Cement and Concrete Research* 132, 2020. Tetracalcium aluminoferrite.
-- Lastovka and Shaw, group-contribution estimate of solid heat capacity. Used only where no measured heat capacity exists, and the result says so.
+- Lastovka and Shaw, group-contribution estimate of solid heat capacity. Used only where no measured heat capacity exists, and the result says so. For urea, sucrose, maleic anhydride, terephthalic acid and glycerol, the estimate is scaled to one measured value from the NIST WebBook, and the warning says so. 30 substances remain on the plain estimate.
 - McBride, B. J. and Gordon, S., *Computer Program for Calculation of Complex Chemical Equilibrium Compositions and Applications. II. Users Manual and Program Description*, NASA Reference Publication 1311, 1996. Describes the thermodynamic data file format.
 - McBride, B. J., Zehe, M. J. and Gordon, S., *NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species*, NASA/TP-2002-211556, 2002.
 - NIST Chemistry WebBook, NIST Standard Reference Database 69. Phase-change enthalpies, heat capacities and the plastics data below.

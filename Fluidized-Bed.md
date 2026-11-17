@@ -191,7 +191,9 @@ Then **All results**: every group folded, with a count of its rows, opening with
 
 **Distributor:** the required pressure drop and its share of the bed's, the actual drop (amber if it falls short), the orifice velocity, the orifice count and the pitch of a square array.
 
-**Reaction** (when switched on): see [Reaction, The Freeboard And What Leaves](#reaction-the-freeboard-and-what-leaves). **Freeboard:** its cross-section and the velocity in it, the bed's own when the top is not wider. **Solids balance** (flow mode): the solids fed, the total leaving the bed and the amount lost as gas.
+**Reaction** (when switched on): see [Reaction, The Freeboard And What Leaves](#reaction-the-freeboard-and-what-leaves). **Freeboard:** its cross-section and the velocity in it, the bed's own when the top is not wider. **Solids balance** (flow mode): the solids fed, the total leaving the bed and the amount lost as gas. The gas produced is two rows, a mass flow and a molar flow.
+
+Every result follows the [Units](Units-Tab) tab, including the orifice pitch, the solid product, the gas produced and the solids balance.
 
 Grey notes under the groups explain that velocities are superficial, why the pressure drop does or does not rise with gas rate, that the terminal velocity bounds when the bed is carried out and not when its dust is, and, when the two u_mf routes disagree, why both are shown. A batch with a reaction adds a note that the per-species "after reaction" figures stay at their pre-reaction values.
 
