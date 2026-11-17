@@ -59,4 +59,4 @@ This page describes the tab, not the equations. Each mode's page lists the sourc
 - **Cell voltage and electrical energy of an electrolysis (ΔG = −n·F·E):** Bard, A. J.; Faulkner, L. R. *Electrochemical Methods: Fundamentals and Applications*, 2nd ed.; Wiley: New York, 2001.
 - **Reference equations of state (CoolProp):** Bell, I. H.; Wronski, J.; Quoilin, S.; Lemort, V. Pure and Pseudo-pure Fluid Thermophysical Property Evaluation and the Open-Source Thermophysical Property Library CoolProp. *Ind. Eng. Chem. Res.* 2014, 53, 2498-2508.
 - **Peng-Robinson cubic equation of state:** Peng, D.-Y.; Robinson, D. B. A New Two-Constant Equation of State. *Ind. Eng. Chem. Fundam.* 1976, 15, 59-64.
-- **Chemical names, identifiers and property data behind every mode:** the `chemicals` and `thermo` libraries by Caleb Bell, https://github.com/CalebBell/chemicals and https://github.com/CalebBell/thermo.
+- **Chemical names, identifiers and property data behind every mode:** property correlations fitted to measured data, as listed under [Methods and sources](Methods-and-Sources#references).

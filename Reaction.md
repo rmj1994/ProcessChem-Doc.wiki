@@ -130,7 +130,7 @@ One reaction at a time, with no kinetics and no reactor sizing. Gas volumes use 
 
 **Data**
 
-- **Enthalpy of formation, absolute entropy and heat capacity:** *CRC Handbook of Chemistry and Physics*, CRC Press, through the `chemicals` and `thermo` libraries, which draw on NIST-JANAF (Chase, M. W., Jr., *NIST-JANAF Thermochemical Tables*, 4th ed., Journal of Physical and Chemical Reference Data, Monograph 9, 1998) and the Active Thermochemical Tables (ATcT, Argonne National Laboratory).
+- **Enthalpy of formation, absolute entropy and heat capacity:** *CRC Handbook of Chemistry and Physics*, CRC Press, which draw on NIST-JANAF (Chase, M. W., Jr., *NIST-JANAF Thermochemical Tables*, 4th ed., Journal of Physical and Chemical Reference Data, Monograph 9, 1998) and the Active Thermochemical Tables (ATcT, Argonne National Laboratory).
 - **Species the CRC data lack, in NASA polynomial form:** McBride, B. J., Zehe, M. J. and Gordon, S., *NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species*, NASA/TP-2002-211556, 2002.
 - **Cement clinker minerals:** Barin, I., *Thermochemical Data of Pure Substances*, 1997.
 

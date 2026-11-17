@@ -8,11 +8,11 @@ Every number ProcessChem shows can tell you where it came from: the ⓘ beside a
 ## Where the data come from
 - **CoolProp** reference equations of state, the most accurate available, for the 100-plus pure fluids CoolProp covers: water, the common gases, light hydrocarbons, refrigerants and more.
 - **Peng-Robinson** cubic equation of state for other fluids, and for mixtures, with fitted binary interaction parameters from ChemSep where they exist. A pair without one is mixed ideally, and the result says so.
-- **thermo / chemicals** (Caleb Bell's libraries) for property correlations fitted to measured data, drawn from DIPPR, Perry's and the literature.
-- **NASA CEA** thermodynamic data for 1,820 species, used where the other libraries have none.
+- **Property correlations fitted to measured data**, drawn from DIPPR, Perry's and the literature.
+- **NASA CEA** thermodynamic data for 1,820 species, used where the other sources have none.
 - **Tabulated data** for the cement clinker minerals (from Barin, *Thermochemical Data of Pure Substances*) and curated values for plastics.
 - **Laliberté** electrolyte-solution model for aqueous solutions such as sodium chloride in water.
-- **Exposure limits**: Norway's legal limit values from *forskrift om tiltaks- og grenseverdier*, vedlegg 1 (Lovdata, NLOD 2.0), and Ontario's from the *chemicals* library; see [Health and safety data](Property-Tab#health-and-safety-data).
+- **Exposure limits**: Norway's legal limit values from *forskrift om tiltaks- og grenseverdier*, vedlegg 1 (Lovdata, NLOD 2.0), and Ontario's from O. Reg. 833; see [Health and safety data](Property-Tab#health-and-safety-data).
 - **NRTL** activity-coefficient model with fitted ChemSep pair data, and **UNIFAC** group contribution (DDBST group table) where no fitted pair exists, for liquids that hydrogen bond, such as alcohols and water.
 
 The [Property](Property-Tab) page lists what can be looked up and what each value reads when no data exist.
@@ -24,7 +24,7 @@ On the [Property](Property-Tab) results, tap the ⓘ beside a value (Phase, Dens
 | --- | --- |
 | **Substance** | The chemical and the state the value is for, such as "Ethanol, liquid at 20.0 °C". |
 | **Method** | The correlation or model that gave the value, such as "CoolProp HEOS (reference equation of state)". |
-| **Library** | Which data library that method belongs to (see [Where the data come from](#where-the-data-come-from)). |
+| **Source** | Which data source or family of methods it belongs to (see [Where the data come from](#where-the-data-come-from)). |
 | **Valid range** | The temperature range the method was fitted over, in your temperature unit, or "not recorded for this method". |
 
 Where a range is known, a line under it says whether your temperature is inside it. Outside, the line is amber: the value is extrapolated.
@@ -34,7 +34,7 @@ A note at the foot says what kind of value it is. Most say the value comes from 
 When a value is low-confidence, the sheet is titled with "accuracy" instead of "source", such as **Density accuracy** (**Phase accuracy** rather than **Phase determination**), and its icon and note are amber, saying what limits the value.
 
 ### Changing a property's method
-For vapor pressure, specific heat capacity, viscosity, thermal conductivity, enthalpy of vaporization and surface tension, the sheet ends with **Change method** when the libraries have more than one method for that chemical. Each method shows its library and valid range; methods whose range covers your temperature come first, and ranges your temperature falls outside are in amber. The method in use has a tick.
+For vapor pressure, specific heat capacity, viscosity, thermal conductivity, enthalpy of vaporization and surface tension, the sheet ends with **Change method** when more than one method is available for that chemical. Each method shows its source and valid range; methods whose range covers your temperature come first, and ranges your temperature falls outside are in amber. The method in use has a tick.
 
 Tap another method and the properties are calculated again with it. Once you have picked one, **Use the app's default** goes back to the app's own choice. A picked method lasts until you look up a different substance, which starts from the app's own choices again; it is not part of a saved set.
 
@@ -48,7 +48,7 @@ Enthalpy is a state function: the heat to take a substance from one state to ano
 
 A difference at 25 °C is carried to the transition temperature along the same heat-capacity curves (Kirchhoff), so the latent heat and the sensible heat on either side cannot disagree.
 
-The sublimation-pressure curve follows the same rule. Where no measured curve exists, the app rebuilds it by Clapeyron from the triple point with the heat of sublimation above, instead of thermo's own curve, which is built from the estimate.
+The sublimation-pressure curve follows the same rule. Where no measured curve exists, the app rebuilds it by Clapeyron from the triple point with the heat of sublimation above, instead of a curve built from the estimate.
 
 Reaction, Electrochemical Reaction and Chemical Equilibrium already work this way: each species' enthalpy is its enthalpy of formation in the phase picked, plus its heat capacity.
 
@@ -73,11 +73,11 @@ The reference equation is the most accurate where it exists; Peng-Robinson is th
 
 ## References
 
-One list of the books, papers, data sources and libraries the app relies on, grouped by subject and in alphabetical order within each group. Each module's page has its own References section that says which relation each one supports. Page numbers are left out.
+One list of the books, papers and data sources the app relies on, grouped by subject and in alphabetical order within each group. Each module's page has its own References section that says which relation each one supports. Page numbers are left out.
 
 ### Equations of state and phase equilibrium
 
-- Bell, I. H., Wronski, J., Quoilin, S. and Lemort, V., "Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp", *Industrial & Engineering Chemistry Research* 53, 2014. The library behind the reference equations of state.
+- Bell, I. H., Wronski, J., Quoilin, S. and Lemort, V., "Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp", *Industrial & Engineering Chemistry Research* 53, 2014.
 - ChemSep, database of binary interaction parameters for Peng-Robinson and of NRTL pair parameters.
 - DDBST, UNIFAC group assignment table.
 - Fredenslund, A., Jones, R. L. and Prausnitz, J. M., "Group-contribution estimation of activity coefficients in nonideal liquid mixtures", *AIChE Journal* 21, 1975. UNIFAC.
@@ -95,28 +95,29 @@ One list of the books, papers, data sources and libraries the app relies on, gro
 
 ### Thermochemical data
 
-- Active Thermochemical Tables (ATcT), Argonne National Laboratory. One of the evaluated compilations behind the enthalpies of formation in `chemicals`.
+- Active Thermochemical Tables (ATcT), Argonne National Laboratory. One of the evaluated compilations behind the enthalpies of formation.
 - Barin, I., *Thermochemical Data of Pure Substances*, 1997. Cement clinker minerals, magnetite and calcite.
 - Chase, M. W., Jr., *NIST-JANAF Thermochemical Tables*, 4th ed., Journal of Physical and Chemical Reference Data, Monograph 9, 1998.
 - *CRC Handbook of Chemistry and Physics*, CRC Press. Enthalpies of formation, entropies, heat capacities, phase-change data and the inorganic decomposition table.
 - Feistel, R. and Wagner, W., "A new equation of state for H2O ice Ih", *Journal of Physical and Chemical Reference Data* 35, 2006. IAPWS-06, the heat capacity of ice.
-- Gharagheizi et al., enthalpy of sublimation data set, as bundled in `chemicals`.
+- Gharagheizi et al., enthalpy of sublimation data set.
 - Giauque, W. F. and Egan, C. J., *Journal of Chemical Physics* 5, 45 (1937). Measured heat capacity of dry ice.
 - Gordon, S. and McBride, B. J., *Computer Program for Calculation of Complex Chemical Equilibrium Compositions and Applications. I. Analysis*, NASA Reference Publication 1311, 1994.
 - Hanein, T., Glasser, F. P. and Bannerman, M. N., "Thermodynamic data for cement clinkering", *Cement and Concrete Research* 132, 2020. Tetracalcium aluminoferrite.
-- Lastovka and Shaw, group-contribution estimate of solid heat capacity, through `thermo`. Used only where no measured heat capacity exists, and the result says so.
+- Lastovka and Shaw, group-contribution estimate of solid heat capacity. Used only where no measured heat capacity exists, and the result says so.
 - McBride, B. J. and Gordon, S., *Computer Program for Calculation of Complex Chemical Equilibrium Compositions and Applications. II. Users Manual and Program Description*, NASA Reference Publication 1311, 1996. Describes the thermodynamic data file format.
 - McBride, B. J., Zehe, M. J. and Gordon, S., *NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species*, NASA/TP-2002-211556, 2002.
 - NIST Chemistry WebBook, NIST Standard Reference Database 69. Phase-change enthalpies, heat capacities and the plastics data below.
 - Plastics heat capacities: NIST WebBook (Chang 1976; Chang and Bestul 1973), Wunderlich (1990, ATHAS report), Grebowicz et al. (1984), Passaglia and Kevorkian (1963) and Dainton et al. (1962), as cited in the app's polymer data.
 - Wagner, W. et al. (2011), IAPWS equation for the sublimation pressure of ice, used as comparison data.
+- NASA CEA thermodynamic data file (Apache License 2.0), for the NASA Glenn polynomials.
 
 ### Transport and physical properties
 
-- DIPPR property correlations (AIChE Design Institute for Physical Properties), through `chemicals` and `thermo`.
-- Laliberté, M., "A model for calculating the heat capacity of aqueous solutions, with updated density and viscosity data", *Journal of Chemical & Engineering Data* 54, 2009. The fitted model for density, heat capacity and viscosity of aqueous solutions, through `thermo`. It builds on Laliberté, M. and Cooper, W. E., "Model for calculating the density of aqueous electrolyte solutions", *Journal of Chemical & Engineering Data* 49, 2004.
+- DIPPR property correlations (AIChE Design Institute for Physical Properties).
+- Laliberté, M., "A model for calculating the heat capacity of aqueous solutions, with updated density and viscosity data", *Journal of Chemical & Engineering Data* 54, 2009. The fitted model for density, heat capacity and viscosity of aqueous solutions. It builds on Laliberté, M. and Cooper, W. E., "Model for calculating the density of aqueous electrolyte solutions", *Journal of Chemical & Engineering Data* 49, 2004.
 - Lange's Handbook of Chemistry. Tabulated measured values used on the Property tab.
-- Lovdata, *forskrift om tiltaks- og grenseverdier*, vedlegg 1 (Norway), licence NLOD 2.0. Exposure limits. Ontario limits come from the `chemicals` library.
+- Lovdata, *forskrift om tiltaks- og grenseverdier*, vedlegg 1 (Norway), licence NLOD 2.0. Exposure limits. Ontario limits come from O. Reg. 833.
 - Perry's Chemical Engineers' Handbook, as above. Heat capacity of brine and the enthalpy-concentration chart for sulfuric acid, as comparison data.
 - Poling, B. E., Prausnitz, J. M. and O'Connell, J. P., *The Properties of Gases and Liquids*, 5th ed., McGraw-Hill, 2001.
 
@@ -147,7 +148,4 @@ One list of the books, papers, data sources and libraries the app relies on, gro
 
 ### Software libraries
 
-- `chemicals` 1.5.2 and `thermo` 0.6.0, by Caleb Bell. Property correlations, compound identification and the Laliberté, NRTL and UNIFAC models.
 - CoolProp 7.2.0 (Bell et al. 2014, above). Reference equations of state.
-- Flet 0.86.4. The user interface framework.
-- NASA CEA (`nasa/cea`, Apache License 2.0). The thermodynamic data file for the NASA Glenn polynomials.

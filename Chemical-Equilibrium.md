@@ -122,7 +122,7 @@ Ionic species are excluded: the solver balances elements but not charge, so admi
 **Species data**
 
 - **NASA polynomials** (the heat capacity, enthalpy and entropy forms used for the 1,820 NASA species): McBride, B. J., Zehe, M. J. and Gordon, S., *NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species*, NASA/TP-2002-211556, 2002. The file format is described in NASA RP-1311 Part II, Appendix A.
-- **Enthalpy of formation, absolute entropy and heat capacity from the CRC tables and the `chemicals` and `thermo` libraries:** *CRC Handbook of Chemistry and Physics*, CRC Press. The libraries draw on evaluated compilations such as NIST-JANAF (Chase, M. W., Jr., *NIST-JANAF Thermochemical Tables*, 4th ed., Journal of Physical and Chemical Reference Data, Monograph 9, 1998) and the Active Thermochemical Tables (ATcT, Argonne National Laboratory).
+- **Enthalpy of formation, absolute entropy and heat capacity from the CRC tables:** *CRC Handbook of Chemistry and Physics*, CRC Press. The data draw on evaluated compilations such as NIST-JANAF (Chase, M. W., Jr., *NIST-JANAF Thermochemical Tables*, 4th ed., Journal of Physical and Chemical Reference Data, Monograph 9, 1998) and the Active Thermochemical Tables (ATcT, Argonne National Laboratory).
 - **Condensed phases such as the cement clinker minerals and magnetite:** Barin, I., *Thermochemical Data of Pure Substances*, 1997. Tetracalcium aluminoferrite: Hanein, T., Glasser, F. P. and Bannerman, M. N., "Thermodynamic data for cement clinkering", *Cement and Concrete Research* 132, 2020.
 
 **Comparison data**
