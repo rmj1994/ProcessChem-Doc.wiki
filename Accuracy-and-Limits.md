@@ -25,7 +25,7 @@ ProcessChem is a calculator for engineering estimates, teaching and checking. It
 | Light hydrocarbon and gas mixtures: bubble point, dew point, vapour composition | Reference mixture equations | 0.3 to 1.3 °C; vapour mole fraction within 0.01 |
 | Polar mixtures with fitted pair data (methanol/water, ethanol/water, benzene/toluene) | Measured vapour–liquid data | Bubble point within 1 °C; vapour mole fraction within 0.01; ethanol/water azeotrope at 88.7 mol % (measured 89.4) |
 | Liquid density and other properties on the Property tab | Handbook values | 0.1 to 0.2 % for common liquids |
-| Salt, acid and base solutions: density and heat capacity | Handbook tables | Under 0.5 % (NaCl, NaOH, HCl up to 20 mass %) |
+| Salt, acid and base solutions: density and heat capacity | Handbook tables | Under 0.5 % (NaCl and HCl up to 20 mass %) |
 | Reaction heat, ΔG and equilibrium constant | Textbook values | K within 0.2 to 12 % (limestone calcination, steam reforming, ammonia synthesis) |
 | Gas–solid equilibrium compositions at low to moderate pressure | Measured compositions | Ammonia at 450 °C and 10 atm: 2.08 mol % (measured 2.04) |
 | Solids that sublime (dry ice, iodine, ice) | Measured sublimation points and heats | Sublimation point within 2 °C; heat within 2.5 % |

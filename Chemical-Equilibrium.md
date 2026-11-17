@@ -104,7 +104,7 @@ For those, use the [Reaction](Reaction) mode instead: it takes the stoichiometry
 
 ## Dissolved Species Are Modelled As Pure Phases
 
-Every condensed species is treated as a pure phase at unit activity. In a solution it is not: caustic soda in water is dissolved ions, and its activity is far from one — a 17 % NaOH solution is about 5 molal. Results for aqueous systems are therefore qualitative. They will get the direction and the stoichiometry right and the amounts only approximately.
+Every condensed species is treated as a pure phase at unit activity. In a solution it is not: salt in water is dissolved ions, and its activity is far from one — a 20 % NaCl solution is about 4.3 molal. Results for aqueous systems are therefore qualitative. They will get the direction and the stoichiometry right and the amounts only approximately.
 
 ## Other Limitations
 

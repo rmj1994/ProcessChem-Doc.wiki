@@ -11,7 +11,7 @@ Every number ProcessChem shows can tell you where it came from: the ⓘ beside a
 - **thermo / chemicals** (Caleb Bell's libraries) for property correlations fitted to measured data, drawn from DIPPR, Perry's and the literature.
 - **NASA CEA** thermodynamic data for 1,820 species, used where the other libraries have none.
 - **Tabulated data** for the cement clinker minerals (from Barin, *Thermochemical Data of Pure Substances*) and curated values for plastics.
-- **Laliberté** electrolyte-solution model for aqueous solutions such as sodium hydroxide in water.
+- **Laliberté** electrolyte-solution model for aqueous solutions such as sodium chloride in water.
 - **Exposure limits**: Norway's legal limit values from *forskrift om tiltaks- og grenseverdier*, vedlegg 1 (Lovdata, NLOD 2.0), and Ontario's from the *chemicals* library; see [Health and safety data](Property-Tab#health-and-safety-data).
 - **NRTL** activity-coefficient model with fitted ChemSep pair data, and **UNIFAC** group contribution (DDBST group table) where no fitted pair exists, for liquids that hydrogen bond, such as alcohols and water.
 
