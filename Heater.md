@@ -57,7 +57,7 @@ A mixture is accepted as long as **no component melts or boils inside the range 
 
 ## Phase Changes Are Included
 
-Unlike the [Thermo](Thermo-Tab) tab, which refuses a range that crosses a melting or boiling point, this case walks the range in segments — integrating the solid, liquid or gas heat capacity as appropriate — and adds the latent heat at each boundary it crosses. A solid below its triple-point pressure never melts: it sublimes in one step where its sublimation pressure equals the pressure, for example AlCl₃ at about 182 °C and CO₂ at −78.5 °C at 1 atm. Heating AlCl₃ from 20 °C to 250 °C at 1 atm takes 139.8 kJ/mol, of which 118.4 kJ/mol is the sublimation at 182 °C. Each latent heat is chosen so that both ends sit on one reference; see [One enthalpy reference](Methods-and-Sources#one-enthalpy-reference).
+Unlike the [Thermo](Thermo-Tab) tab, which refuses a range that crosses a melting or boiling point, this case walks the range in segments — integrating the solid, liquid or gas heat capacity as appropriate — and adds the latent heat at each boundary it crosses. A solid below its triple-point pressure never melts: it sublimes in one step where its sublimation pressure equals the pressure, for example CO₂ at −78.5 °C at 1 atm. Heating dry ice from −100 °C to 20 °C at 1 atm is one such range: the solid warms to −78.5 °C, sublimes there, and the gas warms to 20 °C. Each latent heat is chosen so that both ends sit on one reference; see [One enthalpy reference](Methods-and-Sources#one-enthalpy-reference).
 
 ## Key Relations
 

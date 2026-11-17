@@ -28,7 +28,7 @@ ProcessChem is a calculator for engineering estimates, teaching and checking. It
 | Salt, acid and base solutions: density and heat capacity | Handbook tables | Under 0.5 % (NaCl, NaOH, HCl up to 20 mass %) |
 | Reaction heat, ΔG and equilibrium constant | Textbook values | K within 0.2 to 12 % (limestone calcination, steam reforming, ammonia synthesis) |
 | Gas–solid equilibrium compositions at low to moderate pressure | Measured compositions | Ammonia at 450 °C and 10 atm: 2.08 mol % (measured 2.04) |
-| Solids that sublime (dry ice, iodine, aluminium chloride, ice) | Measured sublimation points and heats | Sublimation point within 2 °C; heat within 2.5 % |
+| Solids that sublime (dry ice, iodine, ice) | Measured sublimation points and heats | Sublimation point within 2 °C; heat within 2.5 % |
 | Fluidized bed: minimum fluidization and terminal velocity | Kunii & Levenspiel worked examples | Under 0.5 % |
 | Mass and energy balances | Must close exactly | Closed to 1 part in a million or better |
 | Throttling steam, 40 to 1 bar | Steam tables | Within 0.2 °C |

@@ -41,7 +41,7 @@ An impossible entry, such as zero cells or an efficiency of 120 %, is refused wi
 
 The electrons are always worked out from the oxidation states of the balanced equation, then reported as a result. There is no field to type them in. Water balances as 2H₂O → 2H₂ + O₂: four hydrogens go from +1 to 0, gaining one electron each, while two oxygens go from −2 to 0, losing two each — four gained, four lost, so four transferred.
 
-This matters because the number belongs to the equation as balanced, not to the half-reaction you remember. 2H⁺ + 2e⁻ → H₂ is two electrons per molecule of hydrogen, and this equation makes two of them. Two electrons would give 2.46 V instead of 1.23 V — and 2.46 V looks perfectly ordinary, between chlor-alkali's 2.19 and magnesium's 2.48, so nothing downstream could have caught it. Counting from the equation removes that trap.
+This matters because the number belongs to the equation as balanced, not to the half-reaction you remember. 2H⁺ + 2e⁻ → H₂ is two electrons per molecule of hydrogen, and this equation makes two of them. Two electrons would give 2.46 V instead of 1.23 V — and 2.46 V looks perfectly ordinary for a cell, so nothing downstream could have caught it. Counting from the equation removes that trap.
 
 It declines rather than guessing in two cases. A reaction that moves no electrons at all — calcination, say — has none to count. And where the rules contradict themselves, as in a peroxide, where hydrogen at +1 and oxygen at −2 leave a molecule that does not add up to zero, it says so instead of returning a confident wrong number. The reaction's own result is still shown, with the message under it.
 
@@ -97,26 +97,26 @@ These are the standard relations of electrochemical thermodynamics and Faraday's
 
 The results give the same energy three ways, and they are easy to mix up.
 
-- **Per mole of reaction** (kJ/mol): ΔG and TΔS in the Cell card. "One mole of reaction" means running the balanced equation once as written. For 2 AlCl₃ → 2 Al + 3 Cl₂ that is 2 mol of AlCl₃ consumed, 2 mol of Al and 3 mol of Cl₂ made. It does not depend on how much you make.
+- **Per mole of reaction** (kJ/mol): ΔG and TΔS in the Cell card. "One mole of reaction" means running the balanced equation once as written. For 2 H₂O → 2 H₂ + O₂ that is 2 mol of water consumed, 2 mol of hydrogen and 1 mol of oxygen made. It does not depend on how much you make.
 - **Per unit time** (W, kW): **Power (min.)** = ΔG × the rate of reaction ÷ η. Only a flow has a rate, so only a flow gives a current and a power.
 - **Per kg of product** (kWh/kg): **Energy per kg** = power ÷ the product's mass flow, or ΔG ÷ (η × the product's mass made per mole of reaction). This is the figure usually quoted for an electrolysis process.
 
 On a batch basis the Cell card adds the total for your amount: ΔG × moles of reaction ÷ η, in J, kJ or MJ.
 
-## Worked Example: Aluminium From Aluminium Chloride
+## Worked Example: Hydrogen From Water
 
-1 kg/h of aluminium from solid aluminium chloride, 25 °C, 1.01325 bar, one cell, 100 % current efficiency, set as **A product I need**, aluminium 1 kg/h:
+The page's own screenshot: 1 mol/s of water, 25 °C, 1.01325 bar, one cell, 100 % current efficiency, set as **A feed amount**, water 1 mol/s:
 
-1. **Balance.** 2 AlCl₃ → 2 Al + 3 Cl₂.
-2. **Electrons.** Aluminium goes from +3 to 0 and chlorine from −1 to 0. Two aluminium atoms take 3 electrons each, so z = 6 per mole of reaction.
-3. **Rate of reaction.** 1 kg/h ÷ 26.98 g/mol = 37.06 mol Al/h. The equation makes 2 Al per mole of reaction, so ξ̇ = 18.53 mol/h = 0.005148 mol/s.
-4. **Gibbs energy.** ΔG = +1,257 kJ/mol and ΔH = +1,408 kJ/mol, so TΔS = 151 kJ/mol is absorbed.
-5. **Voltages.** E_rev = 1,257,000 ÷ (6 × 96,485) = 2.17 V. E_tn = 1,408,000 ÷ (6 × 96,485) = 2.43 V.
-6. **Current.** I = 6 × 96,485 × 0.005148 = 2,980 A.
-7. **Power.** P_min = 2,980 A × 2.17 V = 6.47 kW, the same as 1,257 kJ/mol × 0.005148 mol/s.
-8. **Per kg.** 6.47 kW ÷ 1 kg/h = 6.47 kWh/kg of aluminium.
+1. **Balance.** 2 H₂O → 2 H₂ + O₂.
+2. **Electrons.** Hydrogen goes from +1 to 0 and oxygen from −2 to 0. Four hydrogen atoms take 1 electron each, so z = 4 per mole of reaction.
+3. **Rate of reaction.** The equation uses 2 H₂O per mole of reaction, so ξ̇ = 1 mol/s ÷ 2 = 0.5 mol/s.
+4. **Gibbs energy.** ΔG = +474.3 kJ/mol and ΔH = +571.7 kJ/mol, so TΔS = 97.4 kJ/mol is absorbed.
+5. **Voltages.** E_rev = 474,300 ÷ (4 × 96,485) = 1.229 V. E_tn = 571,700 ÷ (4 × 96,485) = 1.481 V.
+6. **Current.** I = 4 × 96,485 × 0.5 = 192,970 A, or 193 kA.
+7. **Power.** P_min = ΔG × ξ̇ = 474.3 kJ/mol × 0.5 mol/s = 237.15 kW, the same as 192,970 A × 1.229 V. The screen shows 237.1 kW.
+8. **Per kg.** The cell makes 1 mol/s of H₂ = 2.016 g/s = 7.258 kg/h. 237.15 kW ÷ 7.258 kg/h = 32.68 kWh/kg of hydrogen.
 
-The 1,257 kJ/mol is per mole of reaction, not per hour: it is the electrical work to make 2 mol (54 g) of aluminium. With 3 cells in series (bipolar) the stack voltage is 3 × 2.17 = 6.51 V and each cell carries 2,980 ÷ 3 = 993 A. The power is the same. Your numbers will differ slightly with the phases and temperature you choose: molten AlCl₃ at a higher temperature gives a smaller ΔG.
+The 474.3 kJ/mol is per mole of reaction, not per second: it is the electrical work to make 2 mol (4.032 g) of hydrogen. With 3 cells in series (bipolar) the stack voltage is 3 × 1.229 = 3.687 V and each cell carries 192,970 ÷ 3 = 64,323 A. The power is the same. Your numbers will differ slightly with the temperature you choose: ΔG changes with it.
 
 ## Monopolar And Bipolar
 
@@ -129,12 +129,6 @@ P = V_stack·I_stack    identical either way
 ```
 
 N is the number of cells, E and I one cell's own voltage and current. Bipolar cells sit in series: one current threads all of them and the voltages add, giving a high-voltage, low-current stack. Monopolar cells sit in parallel: each sees the same voltage and the currents add, giving the opposite. The power is identical either way — the choice is about busbars, rectifiers and sealing, not about energy.
-
-## A Worked Comparison
-
-Aluminium smelting is the clearest example of what this mode is for. With a consumable carbon anode the reversible voltage at 960 °C is about 1.18 V; with an inert anode releasing oxygen instead it is about 2.20 V. The carbon is oxidised and contributes chemical energy, which is real and worth about a volt.
-
-That is not the whole picture, and the mode deliberately does not pretend it is: an inert anode produces no process CO₂ and needs no replacing, which is why it is pursued despite the extra volt. What holds it back is materials that survive molten cryolite, not this number. Use the comparison to size the energy penalty, not to settle the question.
 
 ## What This Does Not Do
 

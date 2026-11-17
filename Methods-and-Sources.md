@@ -42,13 +42,13 @@ Tap another method and the properties are calculated again with it. Once you hav
 Enthalpy is a state function: the heat to take a substance from one state to another is its enthalpy at the end minus its enthalpy at the start, whatever happens on the way. So wherever a calculation crosses a phase (Heater, Heat Exchanger, Phase Equilibrium, mixing streams, a solid depositing), both ends are put on one reference: each phase's heat-capacity curve, joined to the next phase by the enthalpy difference between the two phases. That difference is taken from the best data on record, in this order:
 
 1. **A measured value of that very difference**: the heat of fusion, the heat of vaporisation, or a measured heat of sublimation (NIST WebBook, Gharagheizi).
-2. **The difference of the two phases' enthalpies of formation**, but only when both come from one evaluated compilation (CRC, NIST WebBook, JANAF, ATcT, API) and the difference is positive. Across about 2,000 substances in the catalogue, pairs taken from two sources or from a group-contribution estimate were off by a median of 40 to 90 %; pairs from one compilation are reliable for the inorganic solids where no measured value exists, such as AlCl₃, ZrCl₄ and ZrI₄.
+2. **The difference of the two phases' enthalpies of formation**, but only when both come from one evaluated compilation (CRC, NIST WebBook, JANAF, ATcT, API) and the difference is positive. Across about 2,000 substances in the catalogue, pairs taken from two sources or from a group-contribution estimate were off by a median of 40 to 90 %; pairs from one compilation are reliable for the inorganic solids where no measured value exists, such as ZrCl₄ and ZrI₄.
 3. **The slope of a measured sublimation-pressure curve**, by Clapeyron: ΔH_sub = R T² d(ln P_sub)/dT. CO₂ gets 25.8 kJ/mol at −78.5 °C this way (measured 25.2 to 26.1).
 4. **An estimate**, the heat of fusion plus a heat of vaporisation extrapolated to the melting point. The result then says it is an estimate.
 
 A difference at 25 °C is carried to the transition temperature along the same heat-capacity curves (Kirchhoff), so the latent heat and the sensible heat on either side cannot disagree.
 
-The sublimation-pressure curve follows the same rule. Where no measured curve exists, the app rebuilds it by Clapeyron from the triple point with the heat of sublimation above, instead of thermo's own curve, which is built from the estimate. AlCl₃ was the case that showed it: thermo's estimate is 69 kJ/mol, while CRC's formation enthalpies give 121 kJ/mol. The rebuilt curve sublimes AlCl₃ at 181.9 °C at 1 atm (measured: 180 °C), where thermo's read 2.5 kPa at 100 °C against about 0.13 kPa measured.
+The sublimation-pressure curve follows the same rule. Where no measured curve exists, the app rebuilds it by Clapeyron from the triple point with the heat of sublimation above, instead of thermo's own curve, which is built from the estimate.
 
 Reaction, Electrochemical Reaction and Chemical Equilibrium already work this way: each species' enthalpy is its enthalpy of formation in the phase picked, plus its heat capacity.
 
